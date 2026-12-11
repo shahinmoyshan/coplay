@@ -121,7 +121,6 @@ Replace reliance on obsolete Fireline internals and remove duplicate error liste
 Prefer explicit navigation attributes on application links; preserve native external, download, iframe, and modified-click behavior.
 Retain NProgress only if it still serves a distinct purpose.
 Verify: npm ci && npm run build && npm ls fireline alpinejs
-Checkpoint: yes
 Timeout: 55m
 
 ### Step 09 — Add browser verification for the protocol boundary
