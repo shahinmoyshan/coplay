@@ -6,8 +6,13 @@
     "license": "MIT",
     "require": {
         "php": ">=8.2",
-        "tinymvc/tinycore": "^3.0",
+        "ext-curl": "*",
+        "tinymvc/tinycore": "^4.3.11",
+        "tinymvc/fireline-php": "^1.1",
         "voku/portable-ascii": "^2.0"
+    },
+    "require-dev": {
+        "tinymvc/ember": "^1.0.5"
     },
     "authors": [
         {
@@ -23,12 +28,16 @@
             "./bootstrap/helpers.php"
         ]
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "./tests"
+        }
+    },
     "suggest": {
         "phpmailer/phpmailer": "Required for sending emails (^6.9).",
         "league/commonmark": "Required to use Str::markdown() and Stringable::markdown() (^2.6).",
         "voku/portable-ascii": "Required to use on Str::slug() with non-english strings (^2.0).,",
         "ramsey/uuid": "Required to use Str::uuid() (^4.7).",
-        "ext-curl": "Required for the HTTP client.",
         "ext-fileinfo": "Required for upload and file MIME detection.",
         "ext-gd": "Required for image manipulation.",
         "ext-pdo_sqlite": "Required for the default sqlite cache, lock, and queue drivers.",
@@ -43,6 +52,9 @@
         ]
     },
     "config": {
-        "optimize-autoloader": true
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.2.0"
+        }
     }
 }

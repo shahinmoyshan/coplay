@@ -63,7 +63,7 @@ Timeout: 40m
 
 ## Phase 2 — Upgrade Dependencies and Framework Skeleton
 
-### Step 03 — Resolve PHP dependencies without executing the old bootstrap
+### Step 03 — Resolve PHP dependencies without executing the old bootstrap ✅
 Update composer.json with the selected runtime packages, Ember under require-dev, and ext-curl as a required extension.
 Preserve App autoloading and bootstrap/helpers.php; add Tests autoloading.
 Set Composer’s platform PHP to 8.2.0 so resolution does not silently depend on the development machine’s newer PHP.
