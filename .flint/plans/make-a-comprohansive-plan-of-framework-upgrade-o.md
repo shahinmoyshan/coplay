@@ -360,7 +360,6 @@ Fetch only the selected season after details resolve; never fetch every season e
 Build episode links from independent contexts to prevent cross-episode mutation.
 Migrate playlist/season/episode views and add TvEmbedTest.
 Verify: php test --filter=TvEmbedTest
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 32 — Migrate callbacks and fallbacks without breaking existing links
