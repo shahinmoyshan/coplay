@@ -401,7 +401,6 @@ Apply strict types, explicit visibility, parameter/return types, and PHP 8.2-com
 Remove unused imports, dead helpers, and comments that merely repeat implementation.
 Create a final old-to-new file map in docs/upgrade/migration-map.md.
 Verify: composer dump-autoload --optimize --strict-psr && find app bootstrap config routes -name '*.php' -print0 | xargs -0 -n1 php -l && git diff --check
-Checkpoint: yes
 Timeout: 55m
 
 ### Step 36 — Complete route and failure regression coverage
