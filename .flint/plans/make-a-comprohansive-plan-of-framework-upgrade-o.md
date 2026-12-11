@@ -90,7 +90,6 @@ Mechanically replace fireline(), Route::fireline(), and isFirelineRequest() with
 Change the old paginator import to Spark\Paginator\Paginator.
 Restore Composer discovery hooks after the application can boot; retain only relevant asset publishing behavior.
 Verify: composer dump-autoload && php spark list && php spark route:list
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 06 — Install native test scaffolding and Ember guidance
