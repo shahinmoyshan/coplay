@@ -42,7 +42,7 @@ Implementation boundaries:
 
 ## Phase 1 — Freeze Compatibility and Migration Contracts
 
-### Step 01 — Record Coplay’s existing behavior
+### Step 01 — Record Coplay’s existing behavior ✅
 Create docs/upgrade/contracts.md covering every route in routes/web.php, its method, name, parameters, response representation, and feature gates.
 Record catalog sections, slider ordering, search ranking, watchlist storage shape, and embed callback parameters.
 Add sanitized TMDB fixtures for movies, TV, people, genres, seasons, empty results, missing fields, and upstream errors.
@@ -130,7 +130,6 @@ Cover initial rendering, repeated navigation, back/forward, page titles, loading
 Verify CSRF rejection and successful search submission with a valid token.
 Check that native and Fireline responses retain the adapter’s representation-specific headers.
 Verify: npm run test:e2e -- tests/browser/navigation.spec.js
-Checkpoint: yes
 Timeout: 60m
 
 ## Phase 4 — Build Typed TMDB Data and Concurrent Transport
@@ -171,7 +170,6 @@ Validate HTTP status and JSON structure before mapping data.
 Distinguish missing content, invalid credentials, throttling, transport failure, upstream failure, and malformed responses.
 Add sanitized diagnostics without tokens or upstream response dumps.
 Verify: php test --filter=TmdbHttpClientTest
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 14 — Add bounded native HTTP pooling
@@ -182,7 +180,6 @@ Start with configurable concurrency of five; split larger sets into bounded batc
 Pool independent requests only; selected-season requests still depend on validated TV details.
 Add a concurrent local stub server and a real transport test proving overlapping requests.
 Verify: php test --filter=TmdbHttpPoolTest
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 15 — Define retry and pool-failure behavior
@@ -193,7 +190,6 @@ Mark that batch unavailable, use eligible stale entries, and allow required-data
 Do not replay an entire failed optional batch or assume native pool retries exist.
 Add TmdbFailurePolicyTest for timeouts, 429, 401, 404, 5xx, invalid JSON, and exhausted deadlines.
 Verify: php test --filter=TmdbFailurePolicyTest
-Checkpoint: yes
 Timeout: 55m
 
 ## Phase 5 — Centralize Caching and Typed Repository Access
@@ -206,7 +202,6 @@ Store validated arrays and cache metadata, then reconstruct DTOs on reads; avoid
 Use a Coplay/environment-specific namespace and document local file-store assumptions.
 Add TmdbCacheKeyTest for collisions, query ordering, and namespace separation.
 Verify: php test --filter=TmdbCacheKeyTest
-Checkpoint: yes
 Timeout: 50m
 
 ### Step 17 — Implement explicit freshness and stale policies
@@ -226,7 +221,6 @@ Serve eligible stale data on contention; otherwise wait briefly and recheck befo
 Handle unavailable cache storage by falling back to bounded uncached fetches and sanitized logging.
 Add TmdbCacheConcurrencyTest with multiple processes and an isolated native file store.
 Verify: php test --filter=TmdbCacheConcurrencyTest
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 19 — Assemble the typed TMDB repository
@@ -236,7 +230,6 @@ Resolve cache hits before building a pool; warm requests must make no outbound r
 Deduplicate repeated lookups within one request without keeping request-specific state in a singleton.
 Add TmdbRepositoryTest for cold, warm, mixed-hit, partial-failure, and all-failure batches.
 Verify: php test --filter=TmdbRepositoryTest
-Checkpoint: yes
 Timeout: 60m
 
 ## Phase 6 — Refactor Controllers and Blade by Feature

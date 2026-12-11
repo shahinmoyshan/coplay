@@ -1,0 +1,283 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "id": 900001,
+      "media_type": "movie",
+      "title": "Harbor",
+      "original_title": "Harbor",
+      "overview": "Invented movie 1 for offline migration checks.",
+      "release_date": "2019-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-1.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-1.jpg",
+      "popularity": 10.0,
+      "vote_average": 5.25,
+      "vote_count": 25,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900002,
+      "media_type": "movie",
+      "title": "Harbor Lights",
+      "original_title": "Harbor Lights",
+      "overview": "Invented movie 2 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-2.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-2.jpg",
+      "popularity": 20.0,
+      "vote_average": 5.5,
+      "vote_count": 50,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900003,
+      "media_type": "movie",
+      "title": "Beyond Harbor",
+      "original_title": "Beyond Harbor",
+      "overview": "Invented movie 3 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-3.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-3.jpg",
+      "popularity": 30.0,
+      "vote_average": 5.75,
+      "vote_count": 75,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900004,
+      "media_type": "movie",
+      "title": "Fixture Movie 4",
+      "original_title": "Fixture Movie 4",
+      "overview": "Invented movie 4 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-4.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-4.jpg",
+      "popularity": 40.0,
+      "vote_average": 6.0,
+      "vote_count": 100,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900005,
+      "media_type": "movie",
+      "title": "Fixture Movie 5",
+      "original_title": "Fixture Movie 5",
+      "overview": "Invented movie 5 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-5.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-5.jpg",
+      "popularity": 50.0,
+      "vote_average": 6.25,
+      "vote_count": 125,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900006,
+      "media_type": "movie",
+      "title": "Fixture Movie 6",
+      "original_title": "Fixture Movie 6",
+      "overview": "Invented movie 6 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-6.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-6.jpg",
+      "popularity": 60.0,
+      "vote_average": 6.5,
+      "vote_count": 150,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900007,
+      "media_type": "movie",
+      "title": "Fixture Movie 7",
+      "original_title": "Fixture Movie 7",
+      "overview": "Invented movie 7 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-7.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-7.jpg",
+      "popularity": 70.0,
+      "vote_average": 6.75,
+      "vote_count": 175,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900008,
+      "media_type": "movie",
+      "title": "Fixture Movie 8",
+      "original_title": "Fixture Movie 8",
+      "overview": "Invented movie 8 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-8.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-8.jpg",
+      "popularity": 80.0,
+      "vote_average": 7.0,
+      "vote_count": 200,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900009,
+      "media_type": "movie",
+      "title": "Fixture Movie 9",
+      "original_title": "Fixture Movie 9",
+      "overview": "Invented movie 9 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-9.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-9.jpg",
+      "popularity": 90.0,
+      "vote_average": 7.25,
+      "vote_count": 225,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900010,
+      "media_type": "movie",
+      "title": "Fixture Movie 10",
+      "original_title": "Fixture Movie 10",
+      "overview": "Invented movie 10 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-10.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-10.jpg",
+      "popularity": 100.0,
+      "vote_average": 7.5,
+      "vote_count": 250,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900011,
+      "media_type": "movie",
+      "title": "Fixture Movie 11",
+      "original_title": "Fixture Movie 11",
+      "overview": "Invented movie 11 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-11.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-11.jpg",
+      "popularity": 110.0,
+      "vote_average": 7.75,
+      "vote_count": 275,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900012,
+      "media_type": "movie",
+      "title": "Fixture Movie 12",
+      "original_title": "Fixture Movie 12",
+      "overview": "Invented movie 12 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-12.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-12.jpg",
+      "popularity": 120.0,
+      "vote_average": 8.0,
+      "vote_count": 300,
+      "video": false
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 12
+}

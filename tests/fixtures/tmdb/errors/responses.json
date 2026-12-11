@@ -1,0 +1,66 @@
+{
+  "description": "Synthetic transport response metadata, not an upstream JSON body. No request credentials are stored.",
+  "cases": [
+    {
+      "name": "unauthorized",
+      "http_status": 401,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_file": "unauthorized.json"
+    },
+    {
+      "name": "not-found",
+      "http_status": 404,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_file": "not-found.json"
+    },
+    {
+      "name": "rate-limited",
+      "http_status": 429,
+      "headers": {
+        "Content-Type": "application/json",
+        "Retry-After": "5"
+      },
+      "body_file": "rate-limited.json"
+    },
+    {
+      "name": "unavailable",
+      "http_status": 503,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_file": "unavailable.json"
+    },
+    {
+      "name": "malformed-json",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body_file": "malformed-json.txt"
+    },
+    {
+      "name": "timeout",
+      "http_status": null,
+      "headers": {},
+      "body_file": null,
+      "transport_error": {
+        "kind": "timeout",
+        "message": "Synthetic upstream timeout."
+      }
+    },
+    {
+      "name": "connection-failure",
+      "http_status": null,
+      "headers": {},
+      "body_file": null,
+      "transport_error": {
+        "kind": "connection",
+        "message": "Synthetic connection failure."
+      }
+    }
+  ]
+}

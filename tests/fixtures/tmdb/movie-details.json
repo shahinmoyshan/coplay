@@ -1,0 +1,141 @@
+{
+  "adult": false,
+  "id": 900001,
+  "title": "Harbor",
+  "original_title": "Harbor",
+  "overview": "Invented movie 1 for offline migration checks.",
+  "release_date": "2019-06-14",
+  "original_language": "en",
+  "origin_country": [
+    "US"
+  ],
+  "poster_path": "/fixture-movie-1.jpg",
+  "backdrop_path": "/fixture-movie-backdrop-1.jpg",
+  "popularity": 10.0,
+  "vote_average": 5.25,
+  "vote_count": 25,
+  "video": false,
+  "genres": [
+    {
+      "id": 18,
+      "name": "Drama"
+    },
+    {
+      "id": 12,
+      "name": "Adventure"
+    }
+  ],
+  "production_companies": [
+    {
+      "id": 900301,
+      "name": "Example Pictures",
+      "logo_path": null,
+      "origin_country": "US"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "US",
+      "name": "United States of America"
+    }
+  ],
+  "spoken_languages": [
+    {
+      "english_name": "English",
+      "iso_639_1": "en",
+      "name": "English"
+    }
+  ],
+  "tagline": "An invented story for a repeatable baseline.",
+  "homepage": "https://example.invalid/fixture",
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "id": 900201,
+        "name": "Alex Example",
+        "original_name": "Alex Example",
+        "gender": 0,
+        "known_for_department": "Acting",
+        "popularity": 12.5,
+        "profile_path": "/fixture-person-1.jpg",
+        "cast_id": 1,
+        "character": "The Navigator",
+        "credit_id": "fixture-cast-1",
+        "order": 0
+      }
+    ],
+    "crew": [
+      {
+        "adult": false,
+        "id": 900202,
+        "name": "Sam Example",
+        "original_name": "Sam Example",
+        "gender": 0,
+        "known_for_department": "Directing",
+        "department": "Directing",
+        "job": "Director",
+        "profile_path": null,
+        "credit_id": "fixture-crew-1",
+        "popularity": 3.0
+      }
+    ]
+  },
+  "videos": {
+    "results": [
+      {
+        "id": "fixture-video-1",
+        "name": "Synthetic trailer",
+        "site": "YouTube",
+        "key": "fixture-trailer",
+        "type": "Trailer",
+        "official": true,
+        "size": 1080,
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "published_at": "2019-01-01T00:00:00Z"
+      },
+      {
+        "id": "fixture-video-2",
+        "name": "Unsupported video host",
+        "site": "Example",
+        "key": "fixture-unsupported",
+        "type": "Clip"
+      }
+    ]
+  },
+  "images": {
+    "backdrops": [
+      {
+        "file_path": "/fixture-gallery-backdrop.jpg",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": 1.778,
+        "iso_639_1": null,
+        "vote_average": 0,
+        "vote_count": 0
+      }
+    ],
+    "posters": [],
+    "logos": []
+  },
+  "imdb_id": "tt0000001",
+  "runtime": 112,
+  "budget": 0,
+  "revenue": 0,
+  "status": "Released",
+  "belongs_to_collection": null,
+  "external_ids": {
+    "imdb_id": "tt0000001",
+    "wikidata_id": null
+  },
+  "alternative_titles": {
+    "titles": [
+      {
+        "iso_3166_1": "US",
+        "title": "Synthetic Harbor",
+        "type": ""
+      }
+    ]
+  }
+}

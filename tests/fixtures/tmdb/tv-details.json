@@ -1,0 +1,307 @@
+{
+  "adult": false,
+  "id": 900101,
+  "name": "Northern Signals",
+  "original_name": "Northern Signals",
+  "overview": "Invented series 1 for offline migration checks.",
+  "first_air_date": "2021-01-10",
+  "original_language": "en",
+  "origin_country": [
+    "GB"
+  ],
+  "poster_path": "/fixture-tv-1.jpg",
+  "backdrop_path": "/fixture-tv-backdrop-1.jpg",
+  "popularity": 201,
+  "vote_average": 9.5,
+  "vote_count": 1001,
+  "genres": [
+    {
+      "id": 18,
+      "name": "Drama"
+    },
+    {
+      "id": 10765,
+      "name": "Sci-Fi & Fantasy"
+    }
+  ],
+  "production_companies": [
+    {
+      "id": 900301,
+      "name": "Example Pictures",
+      "logo_path": null,
+      "origin_country": "US"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "GB",
+      "name": "United Kingdom"
+    }
+  ],
+  "spoken_languages": [
+    {
+      "english_name": "English",
+      "iso_639_1": "en",
+      "name": "English"
+    }
+  ],
+  "tagline": "An invented story for a repeatable baseline.",
+  "homepage": "https://example.invalid/fixture",
+  "credits": {
+    "cast": [
+      {
+        "adult": false,
+        "id": 900201,
+        "name": "Alex Example",
+        "original_name": "Alex Example",
+        "gender": 0,
+        "known_for_department": "Acting",
+        "popularity": 12.5,
+        "profile_path": "/fixture-person-1.jpg",
+        "cast_id": 1,
+        "character": "The Navigator",
+        "credit_id": "fixture-cast-1",
+        "order": 0
+      }
+    ],
+    "crew": [
+      {
+        "adult": false,
+        "id": 900202,
+        "name": "Sam Example",
+        "original_name": "Sam Example",
+        "gender": 0,
+        "known_for_department": "Directing",
+        "department": "Directing",
+        "job": "Director",
+        "profile_path": null,
+        "credit_id": "fixture-crew-1",
+        "popularity": 3.0
+      }
+    ]
+  },
+  "videos": {
+    "results": [
+      {
+        "id": "fixture-video-1",
+        "name": "Synthetic trailer",
+        "site": "YouTube",
+        "key": "fixture-trailer",
+        "type": "Trailer",
+        "official": true,
+        "size": 1080,
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "published_at": "2019-01-01T00:00:00Z"
+      },
+      {
+        "id": "fixture-video-2",
+        "name": "Unsupported video host",
+        "site": "Example",
+        "key": "fixture-unsupported",
+        "type": "Clip"
+      }
+    ]
+  },
+  "images": {
+    "backdrops": [
+      {
+        "file_path": "/fixture-gallery-backdrop.jpg",
+        "width": 1280,
+        "height": 720,
+        "aspect_ratio": 1.778,
+        "iso_639_1": null,
+        "vote_average": 0,
+        "vote_count": 0
+      }
+    ],
+    "posters": [],
+    "logos": []
+  },
+  "created_by": [
+    {
+      "id": 900202,
+      "name": "Sam Example",
+      "original_name": "Sam Example",
+      "profile_path": null,
+      "credit_id": "fixture-creator-1",
+      "gender": 0
+    }
+  ],
+  "episode_run_time": [
+    42,
+    46
+  ],
+  "in_production": true,
+  "languages": [
+    "en"
+  ],
+  "last_air_date": "2022-01-17",
+  "last_episode_to_air": {
+    "id": 901202,
+    "air_date": "2022-01-17",
+    "episode_number": 2,
+    "season_number": 2,
+    "show_id": 900101,
+    "name": "Signal 2",
+    "overview": "An invented episode for selection checks.",
+    "production_code": "FIX-2-2",
+    "runtime": 44,
+    "still_path": "/fixture-episode-2-2.jpg",
+    "vote_average": 7.2,
+    "vote_count": 12,
+    "crew": [
+      {
+        "adult": false,
+        "id": 900202,
+        "name": "Sam Example",
+        "original_name": "Sam Example",
+        "gender": 0,
+        "known_for_department": "Directing",
+        "department": "Directing",
+        "job": "Director",
+        "profile_path": null,
+        "credit_id": "fixture-crew-1",
+        "popularity": 3.0
+      }
+    ],
+    "guest_stars": [
+      {
+        "adult": false,
+        "id": 900201,
+        "name": "Alex Example",
+        "original_name": "Alex Example",
+        "gender": 0,
+        "known_for_department": "Acting",
+        "popularity": 12.5,
+        "profile_path": "/fixture-person-1.jpg",
+        "cast_id": 1,
+        "character": "The Navigator",
+        "credit_id": "fixture-cast-1",
+        "order": 0
+      }
+    ]
+  },
+  "next_episode_to_air": {
+    "id": 901203,
+    "air_date": "2099-01-10",
+    "episode_number": 3,
+    "season_number": 2,
+    "show_id": 900101,
+    "name": "Signal 3",
+    "overview": "An invented episode for selection checks.",
+    "production_code": "FIX-2-3",
+    "runtime": 44,
+    "still_path": null,
+    "vote_average": 7.2,
+    "vote_count": 12,
+    "crew": [
+      {
+        "adult": false,
+        "id": 900202,
+        "name": "Sam Example",
+        "original_name": "Sam Example",
+        "gender": 0,
+        "known_for_department": "Directing",
+        "department": "Directing",
+        "job": "Director",
+        "profile_path": null,
+        "credit_id": "fixture-crew-1",
+        "popularity": 3.0
+      }
+    ],
+    "guest_stars": [
+      {
+        "adult": false,
+        "id": 900201,
+        "name": "Alex Example",
+        "original_name": "Alex Example",
+        "gender": 0,
+        "known_for_department": "Acting",
+        "popularity": 12.5,
+        "profile_path": "/fixture-person-1.jpg",
+        "cast_id": 1,
+        "character": "The Navigator",
+        "credit_id": "fixture-cast-1",
+        "order": 0
+      }
+    ]
+  },
+  "networks": [
+    {
+      "id": 900302,
+      "name": "Example Network",
+      "logo_path": null,
+      "origin_country": "GB"
+    }
+  ],
+  "number_of_episodes": 8,
+  "number_of_seasons": 4,
+  "seasons": [
+    {
+      "id": 900400,
+      "air_date": "2020-01-01",
+      "episode_count": 1,
+      "name": "Specials",
+      "overview": "Invented season 0.",
+      "poster_path": "/fixture-season-0.jpg",
+      "season_number": 0,
+      "vote_average": 7.0
+    },
+    {
+      "id": 900401,
+      "air_date": "2021-01-10",
+      "episode_count": 3,
+      "name": "Season 1",
+      "overview": "Invented season 1.",
+      "poster_path": "/fixture-season-1.jpg",
+      "season_number": 1,
+      "vote_average": 7.0
+    },
+    {
+      "id": 900402,
+      "air_date": "2022-01-10",
+      "episode_count": 2,
+      "name": "Season 2",
+      "overview": "Invented season 2.",
+      "poster_path": "/fixture-season-2.jpg",
+      "season_number": 2,
+      "vote_average": 7.0
+    },
+    {
+      "id": 900403,
+      "air_date": "2099-01-10",
+      "episode_count": 1,
+      "name": "Season 3",
+      "overview": "Invented season 3.",
+      "poster_path": "/fixture-season-3.jpg",
+      "season_number": 3,
+      "vote_average": 7.0
+    },
+    {
+      "id": 900404,
+      "air_date": null,
+      "episode_count": 1,
+      "name": "Season 4",
+      "overview": "Invented season 4.",
+      "poster_path": null,
+      "season_number": 4,
+      "vote_average": 7.0
+    }
+  ],
+  "status": "Returning Series",
+  "type": "Scripted",
+  "external_ids": {
+    "imdb_id": "tt0000002",
+    "tvdb_id": null
+  },
+  "alternative_titles": {
+    "results": [
+      {
+        "iso_3166_1": "GB",
+        "title": "Synthetic Signals",
+        "type": ""
+      }
+    ]
+  }
+}

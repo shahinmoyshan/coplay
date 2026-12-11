@@ -1,0 +1,5 @@
+{
+  "success": false,
+  "status_code": 25,
+  "status_message": "Synthetic request limit exceeded."
+}

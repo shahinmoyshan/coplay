@@ -1,0 +1,1240 @@
+{
+  "source_commit": "380d290aac85b1286dbc57db05a6bb18156766c9",
+  "captured_on": "2026-12-11",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160.0.0.0 Safari/537.36",
+  "device_scale_factor": 1,
+  "mobile_mode": "viewport resize, no touch emulation",
+  "fixture_eligibility_clock": "2026-12-11T12:00:00Z",
+  "feature_flags": {
+    "api": true,
+    "auto_embed": true,
+    "auto_embed_update": true
+  },
+  "theme": {
+    "primary": "gray",
+    "accent": "amber"
+  },
+  "mode": "Unchanged legacy handlers/views rendered in isolated CLI; browser_route serves generated responses",
+  "substitutions": [
+    "Synthetic TMDB JSON bodies",
+    "Local SVG artwork",
+    "Inert iframe documents",
+    "Literal non-playable callback token"
+  ],
+  "limitations": [
+    "No router/middleware/CSRF or live-upstream verification",
+    "No real playback or callback execution",
+    "Fixed placeholder artwork dimensions; not a real-image sizing reference",
+    "General relative-date helpers use capture time"
+  ],
+  "built_assets": {
+    "public/build/assets/app-DQNC07KO.css": "3dfeeaafb25a360b548a93eb1b6308f7e566742772307035d92357333120c2ed",
+    "public/build/assets/app-DsFVIPkj.js": "f40c80c34d6ea676de38eb7f46217ebc467dcfa3621ed595d2dfa0f243847e75",
+    "public/build/assets/autoplay-tn0RQdqM.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public/build/assets/effect-fade-DyjU0h27.css": "8b6e9104e39c0908229bc9ad21932055a0feb41e3c6e34e4f3d1a41b11e14976",
+    "public/build/assets/modules-N7uyOXXC.js": "bfb49813352299cc6c4bc555d5c92c4a4767cc45c5329b6393bc52b64c79111f",
+    "public/build/assets/navigation-CcPAUVWD.css": "11ef1cff852e8b94f19b57c20bdbe72984e78d5bf50771286276dafb8fef9e70",
+    "public/build/assets/pagination-DbhFIee8.css": "ba54ff083f43168dfbac5f1de4a760325a2ce7a6e0eb4cd75bd78383671a06df",
+    "public/build/assets/swiper-C2J0D0kV.css": "7f4b19c29ec0966f89c5dfee7fbf5d8a83fd3bf8291233e9990957dd08155d92",
+    "public/build/assets/swiper-CS6APh0O.js": "511ceb35a909e313245b5ed52679a52c7ad3402cb37799355f0cb018e00f0ba1",
+    "public/build/assets/utils-DAoBTj81.js": "944cf5a9537dee3e181082fb197d45a2b62895360f969114aa2779c1e95ada47"
+  },
+  "captures": [
+    {
+      "filename": "api-desktop.png",
+      "route": "/api",
+      "state": "Movie demo, iframe stubbed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 1213
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:42.799Z",
+      "title": "Fast & Free Video Streaming API - CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "2bb0697d1fb3ba4ff285b07b3a9f42c8462121d74ed56e77d91eb6ca4998553b",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "api-mobile.png",
+      "route": "/api",
+      "state": "Movie demo, iframe stubbed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 1403
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:44.183Z",
+      "title": "Fast & Free Video Streaming API - CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "5dfd701004b1137e8ec012b1b3761cedafad49e58d1860daa73592adc4c1b9a2",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "discovery-desktop.png",
+      "route": "/movie/genre/drama-18?page=2",
+      "state": "Drama, page 2, pagination capped at 500 pages",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 1524
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:34.849Z",
+      "title": "Explore: CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/discovery-page-2.json",
+        "tests/fixtures/tmdb/genres-movie.json"
+      ],
+      "sha256": "40de3503e641e8765acb8f686155b3c5b7f7e9aba973715020eb6940e0fc2b4c",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "discovery-empty-desktop.png",
+      "route": "/movie/genre/empty-999",
+      "state": "Successful empty discovery",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:37.566Z",
+      "title": "Explore: CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/empty-results.json",
+        "tests/fixtures/tmdb/genres-movie.json"
+      ],
+      "sha256": "291cafd1d25515bccec8224d077ff2f8774ce8a4c01dc14f7290fe224c1b0315",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "discovery-empty-mobile.png",
+      "route": "/movie/genre/empty-999",
+      "state": "Successful empty discovery",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:38.783Z",
+      "title": "Explore: CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/empty-results.json",
+        "tests/fixtures/tmdb/genres-movie.json"
+      ],
+      "sha256": "546796a0b6ee7e23b58ce45ee9701267969de09f94f546820eea873de354e2f7",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "discovery-mobile.png",
+      "route": "/movie/genre/drama-18?page=2",
+      "state": "Drama, page 2, pagination capped at 500 pages",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 2721
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:36.266Z",
+      "title": "Explore: CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/discovery-page-2.json",
+        "tests/fixtures/tmdb/genres-movie.json"
+      ],
+      "sha256": "a4185517a58e31d0effdc3ea3732c7394b4080b8ae72820335f5bee7d2964193",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "embed-fallback-desktop.png",
+      "route": "/embed/movie/999998",
+      "state": "Upstream 503, legacy fallback HTTP 200",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T15:58:21.979Z",
+      "title": "Video Unavailable - CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/unavailable.json"
+      ],
+      "sha256": "1750f5019a799f635bfff67e1da409ad33f6f69b38d8c8c2595659a5668288ad",
+      "shell_counts": {
+        "header": 0,
+        "footer": 0,
+        "app": 0
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "embed-fallback-mobile.png",
+      "route": "/embed/movie/999998",
+      "state": "Upstream 503, legacy fallback HTTP 200",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T15:58:23.129Z",
+      "title": "Video Unavailable - CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/unavailable.json"
+      ],
+      "sha256": "54570b227e5a2ebe17e7f709b36445a0c7b24511b227d0421705c09ca4148bbf",
+      "shell_counts": {
+        "header": 0,
+        "footer": 0,
+        "app": 0
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "embed-servers-desktop.png",
+      "route": "/embed/movie/900001",
+      "state": "Server list open, first provider selected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T16:00:32.907Z",
+      "title": "Watch Harbor (2019) Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/movie-details.json"
+      ],
+      "sha256": "45efe6ae9cc62ea2a63e54d9335a4cc1350a31bc73acabcd0749c296ad85ce66",
+      "shell_counts": {
+        "header": 0,
+        "footer": 0,
+        "app": 0
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true,
+      "interaction": "Keyboard activation at 390px; resized afterward for desktop overlay"
+    },
+    {
+      "filename": "embed-servers-mobile.png",
+      "route": "/embed/movie/900001",
+      "state": "Server list open, first provider selected",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T15:58:20.829Z",
+      "title": "Watch Harbor (2019) Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/movie-details.json"
+      ],
+      "sha256": "cfe468a17ac0fced98d67f18f7f942e2594f7ab93df32d4735d87838b96e6676",
+      "shell_counts": {
+        "header": 0,
+        "footer": 0,
+        "app": 0
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true,
+      "interaction": "Keyboard activation at 390px; resized afterward for desktop overlay"
+    },
+    {
+      "filename": "embed-tv-desktop.png",
+      "route": "/embed/tv/900101?season=1&episode=2",
+      "state": "Season 1 episode 2, episode list open",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T16:00:35.458Z",
+      "title": "Watch Northern Signals (2021) Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/season-1.json",
+        "tests/fixtures/tmdb/tv-details.json"
+      ],
+      "sha256": "5f738ee7006010c74c0098728e1e9cc360b5d522612d3ea20ae25a0a9d092d7a",
+      "shell_counts": {
+        "header": 0,
+        "footer": 0,
+        "app": 0
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 1,
+      "visually_reviewed": true,
+      "interaction": "Keyboard activation at 390px; resized afterward for desktop overlay"
+    },
+    {
+      "filename": "embed-tv-mobile.png",
+      "route": "/embed/tv/900101?season=1&episode=2",
+      "state": "Season 1 episode 2, episode list open",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T15:58:15.946Z",
+      "title": "Watch Northern Signals (2021) Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/season-1.json",
+        "tests/fixtures/tmdb/tv-details.json"
+      ],
+      "sha256": "f2194b9fa8faed3c99d5abd4a07555b92ca72996e611de1575d66e4c072aad14",
+      "shell_counts": {
+        "header": 0,
+        "footer": 0,
+        "app": 0
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 1,
+      "visually_reviewed": true,
+      "interaction": "Keyboard activation at 390px; resized afterward for desktop overlay"
+    },
+    {
+      "filename": "home-desktop.png",
+      "route": "/",
+      "state": "First hero slide, Trending Movie tab",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2258
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T16:00:58.957Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "56cadfd4e53150cb744360e0d6000f2eb56783f4e2e7e094539ae3abd52e0045",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "home-mobile.png",
+      "route": "/",
+      "state": "First hero slide, Trending Movie tab",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 3391
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:55:59.359Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "87ea31b19be8cfe4dbea006cd88ebb211a679a582efb09ef8aa176372587e0e2",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "mobile-menu-mobile.png",
+      "route": "/",
+      "state": "Home, fullscreen menu open",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": false,
+      "captured_at": "2026-12-11T15:56:02.086Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "0100f37b9ee935592a8715f20363cb2e74e0bc0d014984df78c33bcc4a533ec0",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "movie-detail-desktop.png",
+      "route": "/movie/harbor-900001",
+      "state": "Details tab, player not started",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2549
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:57:57.213Z",
+      "title": "Watch Harbor Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-movie.json",
+        "tests/fixtures/tmdb/movie-details.json",
+        "tests/fixtures/tmdb/movies.json"
+      ],
+      "sha256": "65dd069926f146770371ff2bfc5d46ee33182383df9e3cb5c1b38cb3b81dc000",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 1,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "movie-detail-mobile.png",
+      "route": "/movie/harbor-900001",
+      "state": "Details tab, player not started",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 4392
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:57:58.780Z",
+      "title": "Watch Harbor Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-movie.json",
+        "tests/fixtures/tmdb/movie-details.json",
+        "tests/fixtures/tmdb/movies.json"
+      ],
+      "sha256": "36cd247d41742824874a491ff519ebac0aa09de4acf658ac030bd9f843fcea59",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 1,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "movies-desktop.png",
+      "route": "/movie",
+      "state": "Popular tab and Top Rated",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2787
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:20.134Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-movie.json",
+        "tests/fixtures/tmdb/movies.json"
+      ],
+      "sha256": "057a91ff5ad76ccce4e9ce957afbeb14376e99278a1f6654e7d5ad9cdb615a0f",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "movies-mobile.png",
+      "route": "/movie",
+      "state": "Popular tab and Top Rated",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 4831
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:21.784Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-movie.json",
+        "tests/fixtures/tmdb/movies.json"
+      ],
+      "sha256": "7e52089a3378b52116df70badc5e5de7e50feaa62fb9f3caa06f2705c2542ae2",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "not-found-desktop.png",
+      "route": "/movie/missing-999999",
+      "state": "Genuine upstream 404, branded 404",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:45.432Z",
+      "title": "404: CoPlay - Page Not Found",
+      "response_status": 404,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/not-found.json"
+      ],
+      "sha256": "639d00db13fe84e678effcac9d58d5ff29a1e72daed184b7f7aadc7abf9c2d28",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "not-found-mobile.png",
+      "route": "/movie/missing-999999",
+      "state": "Genuine upstream 404, branded 404",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:46.699Z",
+      "title": "404: CoPlay - Page Not Found",
+      "response_status": 404,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/not-found.json"
+      ],
+      "sha256": "e220c6442f96202ea603a0703a537681ee704ba1de443826e2b535fb5c770984",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "person-desktop.png",
+      "route": "/people/alex-example-900201",
+      "state": "Movie filmography tab, biography collapsed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 1032
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:40.033Z",
+      "title": "Alex Example: CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-movie.json",
+        "tests/fixtures/tmdb/genres-tv.json",
+        "tests/fixtures/tmdb/person-details.json"
+      ],
+      "sha256": "c0b05ef659a72acae57438d55c6ef99836f206df768bb6f41bd4f830ae6601ba",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "person-mobile.png",
+      "route": "/people/alex-example-900201",
+      "state": "Movie filmography tab, biography collapsed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 1522
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:41.366Z",
+      "title": "Alex Example: CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-movie.json",
+        "tests/fixtures/tmdb/genres-tv.json",
+        "tests/fixtures/tmdb/person-details.json"
+      ],
+      "sha256": "70193e9f4221dd270930e7305f84f9185b218a4d546a37ffbbfbb759c40d7bdd",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "search-desktop.png",
+      "route": "/",
+      "state": "Harbor dropdown: Harbor, Beyond Harbor, Harbor Lights",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2258
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:41.645Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/search-multi.json"
+      ],
+      "sha256": "8e42fdf2d1ba329620245c9771ee66076c119187e417e48a9f75988e6d60735e",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "search-empty-desktop.png",
+      "route": "/",
+      "state": "Nothing dropdown: no results",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2258
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:47.395Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/empty-results.json"
+      ],
+      "sha256": "b2f4bd7b33ea7b824c3c714c9f116ea445e71982dc977d8ac3c758a82402d828",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "search-empty-mobile.png",
+      "route": "/",
+      "state": "Nothing dropdown: no results",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 3391
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:50.212Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/empty-results.json"
+      ],
+      "sha256": "6e8aded2cc859881e21fe4d55185c40e98e11867fa980b0eb11c0411809f9084",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "search-error-desktop.png",
+      "route": "/",
+      "state": "Unavailable dropdown: legacy error text with HTTP 200",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2258
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:53.061Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/unavailable.json"
+      ],
+      "sha256": "d61c1886fde55879d959d24815b3f1a6e9266560312d5c9bf022b77a3aea6e96",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "search-error-mobile.png",
+      "route": "/",
+      "state": "Unavailable dropdown: legacy error text with HTTP 200",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 3391
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:55.945Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/unavailable.json"
+      ],
+      "sha256": "29f9413947ca0467251d49131a53dad039048a90041f09048de252baaab5d442",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "search-mobile.png",
+      "route": "/",
+      "state": "Harbor dropdown: Harbor, Beyond Harbor, Harbor Lights",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 3391
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:44.095Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/search-multi.json"
+      ],
+      "sha256": "c77ce4b9abc622f3d90d76f9e03613e12920b63a7a42a05ec6bc4e3b1a9f7bfb",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "tv-desktop.png",
+      "route": "/tv",
+      "state": "Airing Today tab and Top Rated",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 2787
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:23.367Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-tv.json",
+        "tests/fixtures/tmdb/tv.json"
+      ],
+      "sha256": "46abe8c4b01e711e80e539e27e032af36726d3b663121d2f77d6d9cb368433f6",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "tv-detail-desktop.png",
+      "route": "/tv/northern-signals-900101",
+      "state": "Seasons tab, player not started",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 6007
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:00.913Z",
+      "title": "Watch Northern Signals Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-tv.json",
+        "tests/fixtures/tmdb/tv-details.json",
+        "tests/fixtures/tmdb/tv.json"
+      ],
+      "sha256": "1abca4cb22a904a74167c967e0f96a1e9b94ab6f74dfcc8d11f9a0db33277f16",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 1,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "tv-detail-mobile.png",
+      "route": "/tv/northern-signals-900101",
+      "state": "Seasons tab, player not started",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 6440
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:03.580Z",
+      "title": "Watch Northern Signals Free Online in CoPlay",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-tv.json",
+        "tests/fixtures/tmdb/tv-details.json",
+        "tests/fixtures/tmdb/tv.json"
+      ],
+      "sha256": "81f93ac41753bcc152cf9409a73eb5f8ff2b3d3ba536dedaae310b2b6598c891",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 1,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "tv-mobile.png",
+      "route": "/tv",
+      "state": "Airing Today tab and Top Rated",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 4831
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:25.034Z",
+      "title": "CoPlay - Stream Free Movies & TV Series Online",
+      "response_status": 200,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/genres-tv.json",
+        "tests/fixtures/tmdb/tv.json"
+      ],
+      "sha256": "2a16c20cbe86e1e8bdc9f86cdecc27aaf566a2363a658040b1b97c3072576ea1",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "upstream-detail-desktop.png",
+      "route": "/movie/unavailable-999998",
+      "state": "Upstream 503 incorrectly becomes branded 404",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:48.249Z",
+      "title": "404: CoPlay - Page Not Found",
+      "response_status": 404,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/unavailable.json",
+        "tests/fixtures/tmdb/genres-movie.json"
+      ],
+      "sha256": "639d00db13fe84e678effcac9d58d5ff29a1e72daed184b7f7aadc7abf9c2d28",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "upstream-detail-mobile.png",
+      "route": "/movie/unavailable-999998",
+      "state": "Upstream 503 incorrectly becomes branded 404",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:56:49.515Z",
+      "title": "404: CoPlay - Page Not Found",
+      "response_status": 404,
+      "fixture_inputs": [
+        "tests/fixtures/tmdb/errors/unavailable.json",
+        "tests/fixtures/tmdb/genres-movie.json"
+      ],
+      "sha256": "e220c6442f96202ea603a0703a537681ee704ba1de443826e2b535fb5c770984",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true
+    },
+    {
+      "filename": "watchlist-desktop.png",
+      "route": "/watchlist",
+      "state": "Two synthetic entries, All filter",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:05.613Z",
+      "title": "Watchlist: CoPlay -",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "b36d42ccfb60593ef14133c23454e6e29d7cbab3bf587fd6c40df92776048ea7",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true,
+      "storage": {
+        "key": "_x_watchlater",
+        "items": 2
+      }
+    },
+    {
+      "filename": "watchlist-empty-desktop.png",
+      "route": "/watchlist",
+      "state": "Empty localStorage list",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "image_dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:09.212Z",
+      "title": "Watchlist: CoPlay -",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "9b7240ef157494fc777affd82ad0142a7fd36b1cd2d4ed1f72075761d5c24a98",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true,
+      "storage": {
+        "key": "_x_watchlater",
+        "items": 0
+      }
+    },
+    {
+      "filename": "watchlist-empty-mobile.png",
+      "route": "/watchlist",
+      "state": "Empty localStorage list",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:10.979Z",
+      "title": "Watchlist: CoPlay -",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "0240ff8ba08575726b8ffc28b45b531467bd1c56d27a35c1216af1a06e3eb060",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true,
+      "storage": {
+        "key": "_x_watchlater",
+        "items": 0
+      }
+    },
+    {
+      "filename": "watchlist-mobile.png",
+      "route": "/watchlist",
+      "state": "Two synthetic entries, All filter",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "image_dimensions": {
+        "width": 390,
+        "height": 844
+      },
+      "full_page": true,
+      "captured_at": "2026-12-11T15:58:07.379Z",
+      "title": "Watchlist: CoPlay -",
+      "response_status": 200,
+      "fixture_inputs": [],
+      "sha256": "57042a209a15e736aa3917b0dd04ac637a905bae27e5a8c7c30e91364a2d8c62",
+      "shell_counts": {
+        "header": 1,
+        "footer": 1,
+        "app": 1
+      },
+      "horizontal_overflow": false,
+      "broken_visible_images": 0,
+      "hidden_empty_image_elements": 0,
+      "visually_reviewed": true,
+      "storage": {
+        "key": "_x_watchlater",
+        "items": 2
+      }
+    }
+  ]
+}

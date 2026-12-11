@@ -1,0 +1,271 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "id": 900101,
+      "media_type": "tv",
+      "name": "Northern Signals",
+      "original_name": "Northern Signals",
+      "overview": "Invented series 1 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-1.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-1.jpg",
+      "popularity": 201,
+      "vote_average": 9.5,
+      "vote_count": 1001
+    },
+    {
+      "adult": false,
+      "id": 900102,
+      "media_type": "tv",
+      "name": "Fixture Series 2",
+      "original_name": "Fixture Series 2",
+      "overview": "Invented series 2 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-2.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-2.jpg",
+      "popularity": 202,
+      "vote_average": 9.5,
+      "vote_count": 1002
+    },
+    {
+      "adult": false,
+      "id": 900103,
+      "media_type": "tv",
+      "name": "Fixture Series 3",
+      "original_name": "Fixture Series 3",
+      "overview": "Invented series 3 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-3.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-3.jpg",
+      "popularity": 203,
+      "vote_average": 9.5,
+      "vote_count": 1003
+    },
+    {
+      "adult": false,
+      "id": 900104,
+      "media_type": "tv",
+      "name": "Fixture Series 4",
+      "original_name": "Fixture Series 4",
+      "overview": "Invented series 4 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-4.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-4.jpg",
+      "popularity": 204,
+      "vote_average": 9.5,
+      "vote_count": 1004
+    },
+    {
+      "adult": false,
+      "id": 900105,
+      "media_type": "tv",
+      "name": "Fixture Series 5",
+      "original_name": "Fixture Series 5",
+      "overview": "Invented series 5 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-5.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-5.jpg",
+      "popularity": 205,
+      "vote_average": 9.5,
+      "vote_count": 1005
+    },
+    {
+      "adult": false,
+      "id": 900106,
+      "media_type": "tv",
+      "name": "Fixture Series 6",
+      "original_name": "Fixture Series 6",
+      "overview": "Invented series 6 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-6.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-6.jpg",
+      "popularity": 206,
+      "vote_average": 9.5,
+      "vote_count": 1006
+    },
+    {
+      "adult": false,
+      "id": 900107,
+      "media_type": "tv",
+      "name": "Fixture Series 7",
+      "original_name": "Fixture Series 7",
+      "overview": "Invented series 7 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-7.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-7.jpg",
+      "popularity": 207,
+      "vote_average": 9.5,
+      "vote_count": 1007
+    },
+    {
+      "adult": false,
+      "id": 900108,
+      "media_type": "tv",
+      "name": "Fixture Series 8",
+      "original_name": "Fixture Series 8",
+      "overview": "Invented series 8 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-8.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-8.jpg",
+      "popularity": 208,
+      "vote_average": 9.5,
+      "vote_count": 1008
+    },
+    {
+      "adult": false,
+      "id": 900109,
+      "media_type": "tv",
+      "name": "Fixture Series 9",
+      "original_name": "Fixture Series 9",
+      "overview": "Invented series 9 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-9.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-9.jpg",
+      "popularity": 209,
+      "vote_average": 9.5,
+      "vote_count": 1009
+    },
+    {
+      "adult": false,
+      "id": 900110,
+      "media_type": "tv",
+      "name": "Fixture Series 10",
+      "original_name": "Fixture Series 10",
+      "overview": "Invented series 10 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-10.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-10.jpg",
+      "popularity": 210,
+      "vote_average": 9.5,
+      "vote_count": 1010
+    },
+    {
+      "adult": false,
+      "id": 900111,
+      "media_type": "tv",
+      "name": "Fixture Series 11",
+      "original_name": "Fixture Series 11",
+      "overview": "Invented series 11 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-11.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-11.jpg",
+      "popularity": 211,
+      "vote_average": 9.5,
+      "vote_count": 1011
+    },
+    {
+      "adult": false,
+      "id": 900112,
+      "media_type": "tv",
+      "name": "Fixture Series 12",
+      "original_name": "Fixture Series 12",
+      "overview": "Invented series 12 for offline migration checks.",
+      "first_air_date": "2021-01-10",
+      "original_language": "en",
+      "origin_country": [
+        "GB"
+      ],
+      "genre_ids": [
+        18,
+        10765
+      ],
+      "poster_path": "/fixture-tv-12.jpg",
+      "backdrop_path": "/fixture-tv-backdrop-12.jpg",
+      "popularity": 212,
+      "vote_average": 9.5,
+      "vote_count": 1012
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 12
+}

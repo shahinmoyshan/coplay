@@ -1,0 +1,180 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "id": 900001,
+      "media_type": "movie",
+      "title": "Harbor",
+      "original_title": "Harbor",
+      "overview": "Invented movie 1 for offline migration checks.",
+      "release_date": "2019-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-1.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-1.jpg",
+      "popularity": 10.0,
+      "vote_average": 5.25,
+      "vote_count": 25,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900002,
+      "media_type": "movie",
+      "title": "Harbor Lights",
+      "original_title": "Harbor Lights",
+      "overview": "Invented movie 2 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-2.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-2.jpg",
+      "popularity": 20.0,
+      "vote_average": 5.5,
+      "vote_count": 50,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900003,
+      "media_type": "movie",
+      "title": "Beyond Harbor",
+      "original_title": "Beyond Harbor",
+      "overview": "Invented movie 3 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-3.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-3.jpg",
+      "popularity": 30.0,
+      "vote_average": 5.75,
+      "vote_count": 75,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900004,
+      "media_type": "movie",
+      "title": "Fixture Movie 4",
+      "original_title": "Fixture Movie 4",
+      "overview": "Invented movie 4 for offline migration checks.",
+      "release_date": "2099-01-01",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-4.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-4.jpg",
+      "popularity": 40.0,
+      "vote_average": 6.0,
+      "vote_count": 100,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900005,
+      "media_type": "movie",
+      "title": "Fixture Movie 5",
+      "original_title": "Fixture Movie 5",
+      "overview": "Invented movie 5 for offline migration checks.",
+      "release_date": "2020-06-14",
+      "original_language": "en",
+      "origin_country": [
+        "US"
+      ],
+      "genre_ids": [
+        18,
+        12
+      ],
+      "poster_path": "/fixture-movie-5.jpg",
+      "backdrop_path": "/fixture-movie-backdrop-5.jpg",
+      "popularity": 50.0,
+      "vote_average": 6.25,
+      "vote_count": 0,
+      "video": false
+    },
+    {
+      "adult": false,
+      "id": 900201,
+      "name": "Alex Example",
+      "original_name": "Alex Example",
+      "media_type": "person",
+      "gender": 0,
+      "known_for_department": "Acting",
+      "popularity": 12.5,
+      "profile_path": "/fixture-person-1.jpg",
+      "known_for": [
+        {
+          "adult": false,
+          "id": 900001,
+          "media_type": "movie",
+          "title": "Harbor",
+          "original_title": "Harbor",
+          "overview": "Invented movie 1 for offline migration checks.",
+          "release_date": "2019-06-14",
+          "original_language": "en",
+          "origin_country": [
+            "US"
+          ],
+          "genre_ids": [
+            18,
+            12
+          ],
+          "poster_path": "/fixture-movie-1.jpg",
+          "backdrop_path": "/fixture-movie-backdrop-1.jpg",
+          "popularity": 10.0,
+          "vote_average": 5.25,
+          "vote_count": 25,
+          "video": false
+        },
+        {
+          "adult": false,
+          "id": 900101,
+          "media_type": "tv",
+          "name": "Northern Signals",
+          "original_name": "Northern Signals",
+          "overview": "Invented series 1 for offline migration checks.",
+          "first_air_date": "2021-01-10",
+          "original_language": "en",
+          "origin_country": [
+            "GB"
+          ],
+          "genre_ids": [
+            18,
+            10765
+          ],
+          "poster_path": "/fixture-tv-1.jpg",
+          "backdrop_path": "/fixture-tv-backdrop-1.jpg",
+          "popularity": 201,
+          "vote_average": 9.5,
+          "vote_count": 1001
+        }
+      ]
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 6
+}

@@ -1,0 +1,48 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "id": 900501,
+      "media_type": "movie",
+      "title": "Minimal Movie"
+    },
+    {
+      "id": 900502,
+      "media_type": "tv",
+      "name": "Nullable Series",
+      "original_name": null,
+      "first_air_date": null,
+      "poster_path": null,
+      "backdrop_path": null,
+      "overview": "",
+      "vote_count": 0,
+      "vote_average": 0,
+      "genre_ids": []
+    },
+    {
+      "id": 900503,
+      "media_type": "movie",
+      "title": "Unknown Genre",
+      "release_date": "",
+      "genre_ids": [
+        99999
+      ],
+      "original_language": null
+    },
+    {
+      "media_type": "movie",
+      "title": "Missing Identity"
+    },
+    {
+      "id": 900504,
+      "media_type": "tv"
+    },
+    {
+      "id": 900001,
+      "media_type": "tv",
+      "name": "Same Numeric ID as Movie"
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 6
+}

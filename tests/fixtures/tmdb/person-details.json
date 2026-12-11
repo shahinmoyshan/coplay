@@ -1,0 +1,101 @@
+{
+  "adult": false,
+  "id": 900201,
+  "name": "Alex Example",
+  "gender": 0,
+  "known_for_department": "Acting",
+  "popularity": 12.5,
+  "profile_path": "/fixture-person-1.jpg",
+  "also_known_as": [
+    "A. Example"
+  ],
+  "biography": "This invented performer belongs only to the offline Coplay fixture collection. This invented performer belongs only to the offline Coplay fixture collection. This invented performer belongs only to the offline Coplay fixture collection. This invented performer belongs only to the offline Coplay fixture collection. This invented performer belongs only to the offline Coplay fixture collection. This invented performer belongs only to the offline Coplay fixture collection. This invented performer belongs only to the offline Coplay fixture collection.",
+  "birthday": "1980-01-01",
+  "deathday": null,
+  "place_of_birth": "Example City",
+  "homepage": null,
+  "imdb_id": "nm0000001",
+  "combined_credits": {
+    "cast": [
+      {
+        "adult": false,
+        "id": 900001,
+        "media_type": "movie",
+        "title": "Harbor",
+        "original_title": "Harbor",
+        "overview": "Invented movie 1 for offline migration checks.",
+        "release_date": "2019-06-14",
+        "original_language": "en",
+        "origin_country": [
+          "US"
+        ],
+        "genre_ids": [
+          18,
+          12
+        ],
+        "poster_path": "/fixture-movie-1.jpg",
+        "backdrop_path": "/fixture-movie-backdrop-1.jpg",
+        "popularity": 10.0,
+        "vote_average": 5.25,
+        "vote_count": 25,
+        "video": false,
+        "character": "The Navigator",
+        "credit_id": "fixture-credit-1",
+        "order": 0
+      },
+      {
+        "adult": false,
+        "id": 900101,
+        "media_type": "tv",
+        "name": "Northern Signals",
+        "original_name": "Northern Signals",
+        "overview": "Invented series 1 for offline migration checks.",
+        "first_air_date": "2021-01-10",
+        "original_language": "en",
+        "origin_country": [
+          "GB"
+        ],
+        "genre_ids": [
+          18,
+          10765
+        ],
+        "poster_path": "/fixture-tv-1.jpg",
+        "backdrop_path": "/fixture-tv-backdrop-1.jpg",
+        "popularity": 201,
+        "vote_average": 9.5,
+        "vote_count": 1001,
+        "character": "The Listener",
+        "credit_id": "fixture-credit-2",
+        "episode_count": 2
+      }
+    ],
+    "crew": [
+      {
+        "adult": false,
+        "id": 900002,
+        "media_type": "movie",
+        "title": "Harbor Lights",
+        "original_title": "Harbor Lights",
+        "overview": "Invented movie 2 for offline migration checks.",
+        "release_date": "2020-06-14",
+        "original_language": "en",
+        "origin_country": [
+          "US"
+        ],
+        "genre_ids": [
+          18,
+          12
+        ],
+        "poster_path": "/fixture-movie-2.jpg",
+        "backdrop_path": "/fixture-movie-backdrop-2.jpg",
+        "popularity": 20.0,
+        "vote_average": 5.5,
+        "vote_count": 50,
+        "video": false,
+        "department": "Production",
+        "job": "Producer",
+        "credit_id": "fixture-credit-3"
+      }
+    ]
+  }
+}

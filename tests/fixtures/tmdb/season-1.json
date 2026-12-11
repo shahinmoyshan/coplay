@@ -1,0 +1,282 @@
+{
+  "id": 900401,
+  "air_date": "2021-01-10",
+  "name": "Season 1",
+  "overview": "Invented season 1.",
+  "poster_path": "/fixture-season-1.jpg",
+  "season_number": 1,
+  "vote_average": 7.0,
+  "_id": "fixture-season-1",
+  "episodes": [
+    {
+      "id": 901101,
+      "air_date": "2021-01-10",
+      "episode_number": 1,
+      "season_number": 1,
+      "show_id": 900101,
+      "name": "Signal 1",
+      "overview": "An invented episode for selection checks.",
+      "production_code": "FIX-1-1",
+      "runtime": 44,
+      "still_path": "/fixture-episode-1-1.jpg",
+      "vote_average": 7.2,
+      "vote_count": 12,
+      "crew": [
+        {
+          "adult": false,
+          "id": 900202,
+          "name": "Sam Example",
+          "original_name": "Sam Example",
+          "gender": 0,
+          "known_for_department": "Directing",
+          "department": "Directing",
+          "job": "Director",
+          "profile_path": null,
+          "credit_id": "fixture-crew-1",
+          "popularity": 3.0
+        }
+      ],
+      "guest_stars": [
+        {
+          "adult": false,
+          "id": 900201,
+          "name": "Alex Example",
+          "original_name": "Alex Example",
+          "gender": 0,
+          "known_for_department": "Acting",
+          "popularity": 12.5,
+          "profile_path": "/fixture-person-1.jpg",
+          "cast_id": 1,
+          "character": "The Navigator",
+          "credit_id": "fixture-cast-1",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 901102,
+      "air_date": "2021-01-17",
+      "episode_number": 2,
+      "season_number": 1,
+      "show_id": 900101,
+      "name": "Signal 2",
+      "overview": "An invented episode for selection checks.",
+      "production_code": "FIX-1-2",
+      "runtime": 44,
+      "still_path": "/fixture-episode-1-2.jpg",
+      "vote_average": 7.2,
+      "vote_count": 12,
+      "crew": [
+        {
+          "adult": false,
+          "id": 900202,
+          "name": "Sam Example",
+          "original_name": "Sam Example",
+          "gender": 0,
+          "known_for_department": "Directing",
+          "department": "Directing",
+          "job": "Director",
+          "profile_path": null,
+          "credit_id": "fixture-crew-1",
+          "popularity": 3.0
+        }
+      ],
+      "guest_stars": [
+        {
+          "adult": false,
+          "id": 900201,
+          "name": "Alex Example",
+          "original_name": "Alex Example",
+          "gender": 0,
+          "known_for_department": "Acting",
+          "popularity": 12.5,
+          "profile_path": "/fixture-person-1.jpg",
+          "cast_id": 1,
+          "character": "The Navigator",
+          "credit_id": "fixture-cast-1",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 901103,
+      "air_date": null,
+      "episode_number": 3,
+      "season_number": 1,
+      "show_id": 900101,
+      "name": "Signal 3",
+      "overview": "An invented episode for selection checks.",
+      "production_code": "FIX-1-3",
+      "runtime": 44,
+      "still_path": null,
+      "vote_average": 7.2,
+      "vote_count": 12,
+      "crew": [
+        {
+          "adult": false,
+          "id": 900202,
+          "name": "Sam Example",
+          "original_name": "Sam Example",
+          "gender": 0,
+          "known_for_department": "Directing",
+          "department": "Directing",
+          "job": "Director",
+          "profile_path": null,
+          "credit_id": "fixture-crew-1",
+          "popularity": 3.0
+        }
+      ],
+      "guest_stars": [
+        {
+          "adult": false,
+          "id": 900201,
+          "name": "Alex Example",
+          "original_name": "Alex Example",
+          "gender": 0,
+          "known_for_department": "Acting",
+          "popularity": 12.5,
+          "profile_path": "/fixture-person-1.jpg",
+          "cast_id": 1,
+          "character": "The Navigator",
+          "credit_id": "fixture-cast-1",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 901104,
+      "air_date": "2099-01-10",
+      "episode_number": 4,
+      "season_number": 1,
+      "show_id": 900101,
+      "name": "Signal 4",
+      "overview": "An invented episode for selection checks.",
+      "production_code": "FIX-1-4",
+      "runtime": 44,
+      "still_path": "/fixture-episode-1-4.jpg",
+      "vote_average": 7.2,
+      "vote_count": 12,
+      "crew": [
+        {
+          "adult": false,
+          "id": 900202,
+          "name": "Sam Example",
+          "original_name": "Sam Example",
+          "gender": 0,
+          "known_for_department": "Directing",
+          "department": "Directing",
+          "job": "Director",
+          "profile_path": null,
+          "credit_id": "fixture-crew-1",
+          "popularity": 3.0
+        }
+      ],
+      "guest_stars": [
+        {
+          "adult": false,
+          "id": 900201,
+          "name": "Alex Example",
+          "original_name": "Alex Example",
+          "gender": 0,
+          "known_for_department": "Acting",
+          "popularity": 12.5,
+          "profile_path": "/fixture-person-1.jpg",
+          "cast_id": 1,
+          "character": "The Navigator",
+          "credit_id": "fixture-cast-1",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 901100,
+      "air_date": "2021-01-01",
+      "episode_number": 0,
+      "season_number": 1,
+      "show_id": 900101,
+      "name": "Signal 0",
+      "overview": "An invented episode for selection checks.",
+      "production_code": "FIX-1-0",
+      "runtime": 44,
+      "still_path": "/fixture-episode-1-0.jpg",
+      "vote_average": 7.2,
+      "vote_count": 12,
+      "crew": [
+        {
+          "adult": false,
+          "id": 900202,
+          "name": "Sam Example",
+          "original_name": "Sam Example",
+          "gender": 0,
+          "known_for_department": "Directing",
+          "department": "Directing",
+          "job": "Director",
+          "profile_path": null,
+          "credit_id": "fixture-crew-1",
+          "popularity": 3.0
+        }
+      ],
+      "guest_stars": [
+        {
+          "adult": false,
+          "id": 900201,
+          "name": "Alex Example",
+          "original_name": "Alex Example",
+          "gender": 0,
+          "known_for_department": "Acting",
+          "popularity": 12.5,
+          "profile_path": "/fixture-person-1.jpg",
+          "cast_id": 1,
+          "character": "The Navigator",
+          "credit_id": "fixture-cast-1",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "id": 901001,
+      "air_date": "2021-01-01",
+      "episode_number": 1,
+      "season_number": 0,
+      "show_id": 900101,
+      "name": "Signal 1",
+      "overview": "An invented episode for selection checks.",
+      "production_code": "FIX-0-1",
+      "runtime": 44,
+      "still_path": "/fixture-episode-0-1.jpg",
+      "vote_average": 7.2,
+      "vote_count": 12,
+      "crew": [
+        {
+          "adult": false,
+          "id": 900202,
+          "name": "Sam Example",
+          "original_name": "Sam Example",
+          "gender": 0,
+          "known_for_department": "Directing",
+          "department": "Directing",
+          "job": "Director",
+          "profile_path": null,
+          "credit_id": "fixture-crew-1",
+          "popularity": 3.0
+        }
+      ],
+      "guest_stars": [
+        {
+          "adult": false,
+          "id": 900201,
+          "name": "Alex Example",
+          "original_name": "Alex Example",
+          "gender": 0,
+          "known_for_department": "Acting",
+          "popularity": 12.5,
+          "profile_path": "/fixture-person-1.jpg",
+          "cast_id": 1,
+          "character": "The Navigator",
+          "credit_id": "fixture-cast-1",
+          "order": 0
+        }
+      ]
+    }
+  ]
+}

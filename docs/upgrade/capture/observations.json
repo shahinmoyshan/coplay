@@ -1,0 +1,118 @@
+{
+  "direct_watchlist": {
+    "route": "/watchlist",
+    "title": "Watchlist: CoPlay -",
+    "header_count": 1,
+    "footer_count": 1,
+    "app_count": 1,
+    "empty": true
+  },
+  "fireline_home_to_watchlist": {
+    "route": "/watchlist",
+    "title": "CoPlay - Stream Free Movies & TV Series Online",
+    "sameDocument": true,
+    "sameHeader": true,
+    "header_count": 1,
+    "footer_count": 1,
+    "app_count": 1,
+    "empty": true
+  },
+  "fireline_response_title": "",
+  "legacy_error_results": {
+    "not-found": {
+      "scenario": "not-found",
+      "route": "/movie/missing-999999",
+      "status": 404,
+      "inputs": [
+        {
+          "endpoint": "movie/999999",
+          "parameters": {
+            "append_to_response": "videos,images,credits"
+          },
+          "fixture": "errors/not-found.json"
+        }
+      ]
+    },
+    "upstream-detail": {
+      "scenario": "upstream-detail",
+      "route": "/movie/unavailable-999998",
+      "status": 404,
+      "inputs": [
+        {
+          "endpoint": "genre/movie/list",
+          "parameters": [],
+          "fixture": "genres-movie.json"
+        },
+        {
+          "endpoint": "movie/999998",
+          "parameters": {
+            "append_to_response": "videos,images,credits"
+          },
+          "fixture": "errors/unavailable.json"
+        }
+      ]
+    },
+    "embed-fallback": {
+      "scenario": "embed-fallback",
+      "route": "/embed/movie/999998",
+      "status": 200,
+      "inputs": [
+        {
+          "endpoint": "movie/999998",
+          "parameters": {
+            "append_to_response": "external_ids,alternative_titles"
+          },
+          "fixture": "errors/unavailable.json"
+        }
+      ]
+    },
+    "search-empty": {
+      "scenario": "search-empty",
+      "route": "/search",
+      "status": 200,
+      "inputs": [
+        {
+          "endpoint": "search/multi",
+          "parameters": {
+            "query": "Nothing"
+          },
+          "fixture": "empty-results.json"
+        }
+      ]
+    },
+    "search-error": {
+      "scenario": "search-error",
+      "route": "/search",
+      "status": 200,
+      "inputs": [
+        {
+          "endpoint": "search/multi",
+          "parameters": {
+            "query": "Unavailable"
+          },
+          "fixture": "errors/unavailable.json"
+        }
+      ]
+    }
+  },
+  "embed_tv": {
+    "selected_season": 1,
+    "selected_episode": 2,
+    "season_order": [
+      2,
+      1
+    ],
+    "episode_order": [
+      2,
+      1
+    ],
+    "console_errors": [
+      "nextEp.episode_number dereferences null (two bindings)",
+      "nextEp.still_path dereferences null (one binding)"
+    ]
+  },
+  "capture_interaction_limitations": [
+    "Mobile title overlay intercepted Episode List pointer click; used focus and Enter",
+    "Desktop hover over stubbed iframe did not expose controls; opened at mobile width and resized"
+  ]
+}
