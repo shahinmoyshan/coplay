@@ -449,5 +449,4 @@ Rehearse release installation in a disposable environment with matching PHP code
 Rehearse rollback to the previous complete release, preserving APP_KEY and browser watchlists.
 Record final verification results and any unavailable deployment-specific checks; do not deploy as part of this planning task.
 Verify: php spark route:list && php test && npm run test:e2e && npm run build && git diff --check
-Checkpoint: yes
 Timeout: 60m
