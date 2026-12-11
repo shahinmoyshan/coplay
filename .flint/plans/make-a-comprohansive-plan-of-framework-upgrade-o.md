@@ -70,7 +70,6 @@ Set Composer’s platform PHP to 8.2.0 so resolution does not silently depend on
 Update the relevant dependencies with scripts disabled while the bootstrap is incompatible.
 Keep portable-ascii if still needed for existing slug generation.
 Verify: composer validate --strict && composer check-platform-reqs
-Checkpoint: yes
 Timeout: 45m
 
 ### Step 04 — Migrate configuration and writable storage conventions
