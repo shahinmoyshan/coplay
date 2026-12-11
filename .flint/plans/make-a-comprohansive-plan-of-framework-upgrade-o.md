@@ -59,7 +59,6 @@ Compare current skeleton files and haahs-alumni integration against installed pa
 Record native contracts for Fireline, Http::pool, cache locks, configuration, and Spark\Paginator\Paginator.
 Document the chosen Node version and the installed Vite package’s engine requirement.
 Verify: composer show tinymvc/tinycore --all && composer show tinymvc/fireline-php --all && composer show tinymvc/ember --all && npm view fireline version peerDependencies
-Checkpoint: yes
 Timeout: 40m
 
 ## Phase 2 — Upgrade Dependencies and Framework Skeleton
