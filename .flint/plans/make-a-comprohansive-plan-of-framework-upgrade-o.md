@@ -392,7 +392,6 @@ Make Swiper initialization and teardown safe during rapid navigation and pending
 Remove page-specific global scripts after their modules are registered.
 Add browser coverage for watchlist persistence, repeated navigation, slider cleanup, and season changes.
 Verify: npm run build && npm run test:e2e -- tests/browser/media.spec.js
-Checkpoint: yes
 Timeout: 60m
 
 ## Phase 8 — Remove Legacy Code and Prove the Upgrade
