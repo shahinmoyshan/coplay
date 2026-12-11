@@ -80,7 +80,6 @@ Add config/tmdb.php for credentials, HTTPS base URL, language, region, timeouts,
 Update .env.example and storage placeholders; preserve the existing APP_KEY and existing secrets.
 Document that legacy cache files are disposable and must not be loaded as the new cache format.
 Verify: find config -name '*.php' -print0 | xargs -0 -n1 php -l
-Checkpoint: yes
 Timeout: 55m
 
 ### Step 05 — Replace bootstrap and CLI integration
