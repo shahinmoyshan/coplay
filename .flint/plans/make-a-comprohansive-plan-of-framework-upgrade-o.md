@@ -338,7 +338,6 @@ Rename Embed to EmbedLinkBuilder and separate URL substitution from provider eli
 Keep configured provider order, placeholders, feature flags, and callback format.
 Add EmbedLinkBuilderTest.
 Verify: php test --filter=EmbedLinkBuilderTest
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 30 — Extract movie embed orchestration
