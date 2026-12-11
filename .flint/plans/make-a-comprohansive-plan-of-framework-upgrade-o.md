@@ -371,7 +371,6 @@ Move fallback rendering into a focused service and preserve native response/redi
 Remove obsolete I-prefixed interfaces only after their useful contracts have been migrated.
 Add EmbedCallbackTest for valid legacy tokens, malformed tokens, missing providers, and fallback behavior.
 Verify: php test --filter=EmbedCallbackTest
-Checkpoint: yes
 Timeout: 55m
 
 ### Step 33 — Simplify theme and asset rendering
