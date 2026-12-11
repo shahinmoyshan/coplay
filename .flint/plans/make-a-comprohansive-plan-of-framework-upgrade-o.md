@@ -111,7 +111,6 @@ Keep assets and shared navigation outside the replaced region; include the CSRF 
 Add FirelineResponseTest for direct HTML, navigation envelopes, titles, empty watchlist, and error representations.
 Keep embed documents separate from the main navigation shell.
 Verify: php test --filter=FirelineResponseTest
-Checkpoint: yes
 Timeout: 55m
 
 ### Step 08 — Upgrade Fireline JS and initialize Alpine once
