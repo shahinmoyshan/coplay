@@ -49,7 +49,6 @@ Add sanitized TMDB fixtures for movies, TV, people, genres, seasons, empty resul
 Identify intentional corrections separately: upstream failures becoming 404s, search matches at position zero, and omitted English/US filters.
 Capture representative desktop/mobile screenshots before implementation.
 Verify: git diff --check
-Checkpoint: yes
 Timeout: 45m
 
 ### Step 02 — Freeze the package and skeleton compatibility matrix
