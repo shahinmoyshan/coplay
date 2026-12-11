@@ -99,7 +99,6 @@ Add BootstrapTest covering provider discovery, route registration, required dire
 Run Ember installation where generated guidance paths are writable; preserve existing project instructions.
 Use Coplay’s installed Ember references and source for subsequent API checks.
 Verify: php test --filter=BootstrapTest && php spark ember:lookup HttpPool
-Checkpoint: yes
 Timeout: 55m
 
 ## Phase 3 — Migrate Fireline as One Protocol Upgrade
