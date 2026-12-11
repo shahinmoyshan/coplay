@@ -416,7 +416,6 @@ Ensure optional failures do not turn an otherwise usable page into a 404.
 Confirm warm-cache paths preserve the same visible content as cold paths.
 Run the complete native and browser suites.
 Verify: php test && npm run test:e2e
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 37 — Verify concurrency, cache effectiveness, and diagnostics
