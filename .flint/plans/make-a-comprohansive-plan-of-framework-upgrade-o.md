@@ -287,7 +287,6 @@ Migrate video.blade.php and its information, credits, gallery, trailer, and simi
 Move title/runtime/date transformations out of templates and use safe public-data serialization.
 Add MediaDetailsPageTest for movies, TV, missing resources, and unavailable optional sections.
 Verify: php test --filter=MediaDetailsPageTest
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 25 — Migrate discovery filters and pagination
