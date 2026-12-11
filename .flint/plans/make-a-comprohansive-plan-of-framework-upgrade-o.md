@@ -437,7 +437,6 @@ Check that package discovery and asset publishing do not depend on development-o
 Build frontend assets using the documented Node version and run dependency advisory checks.
 Treat PHP 8.2 execution as required evidence; the inspected local PHP 8.4 runtime alone is insufficient.
 Verify: composer validate --strict && composer check-platform-reqs && php test && npm ci && npm run build && composer audit && npm audit --omit=dev
-Checkpoint: yes
 Timeout: 60m
 
 ### Step 39 — Document and rehearse the release and rollback
