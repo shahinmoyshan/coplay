@@ -90,7 +90,7 @@ class HomeController
             ->all();
 
         // Return the view
-        return fireline('videos', [
+        return fire('videos', [
             'people' => $viewModel->cut('people'),
             'collection' => $viewModel->toArray(),
             'sliderItems' => $sliderItems
@@ -134,7 +134,7 @@ class HomeController
             );
 
             // Render the video template with the movie and similar movies
-            return fireline('video', [
+            return fire('video', [
                 'video' => $movie,
                 'similar' => $viewModel->cut('similar')
             ]);
@@ -147,7 +147,7 @@ class HomeController
             ->addToCollection('toprated', $cache->load('toprated', fn() => $tmdb->getTopRated(), '12 hours'));
 
         // Render the videos template with the top rated movies and the view model
-        return fireline('videos', [
+        return fire('videos', [
             'top' => $viewModel->cut('toprated'),
             'collection' => $viewModel->toArray(),
         ]);
@@ -191,7 +191,7 @@ class HomeController
             );
 
             // Render the video template with the TV show and similar TV shows
-            return fireline('video', [
+            return fire('video', [
                 'video' => $tv,
                 'similar' => $viewModel->cut('similar')
             ]);
@@ -205,7 +205,7 @@ class HomeController
             ->addToCollection('toprated', $cache->load('toprated', fn() => $tmdb->getTopRated(), '12 hours'));
 
         // Render the videos template with the top rated TV shows and the view model
-        return fireline('videos', [
+        return fire('videos', [
             'top' => $viewModel->cut('toprated'),
             'collection' => $viewModel->toArray(),
         ]);
@@ -278,7 +278,7 @@ class HomeController
         }
 
         // Render the API page if the API feature is enabled
-        return fireline('api');
+        return fire('api');
     }
 
     /**

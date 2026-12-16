@@ -14,7 +14,7 @@
         season: 1,
         episode: 1,
         initFrame() {
-            const apiEndpoint = '{{ route_url('embed') }}';
+            const apiEndpoint = '{{ home_url('embed') }}/{type}/{id}';
             this.frame = apiEndpoint.replace('{type}', this.tabOpen).replace('{id}', this.tmdb) + (this.tabOpen == 'tv' ? '?season=' + this.season + '&episode=' + this.episode : '')
         },
         switchTab(type) {

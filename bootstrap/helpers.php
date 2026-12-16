@@ -1,7 +1,5 @@
 <?php
 
-use App\Lib\TailwindHelper;
-
 /**
  * Checks if a feature is enabled.
  *
@@ -25,16 +23,6 @@ function cms(string $key, $default = null)
 {
     $cms = config('cms', []);
     return $cms[$key] ?? $default;
-}
-
-/**
- * Return the Tailwind Css Helper Class from Container.
- * 
- * @return \App\Lib\TailwindHelper
- */
-function tailwind()
-{
-    return get(TailwindHelper::class);
 }
 
 function countdown(string $diff): string

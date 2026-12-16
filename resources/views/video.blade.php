@@ -45,13 +45,7 @@
 @extends('layout.master')
 
 @section('content')
-    <main x-data="videoInfo()">
-
-        <!-- Reset The Video Player -->
-        <div x-init="() => {
-            /** time: {{ microtime() }} */
-            cancelPlay();
-        }"></div>
+    <main x-data="videoInfo()" key="video-{{ $video->id }}">
 
         @include('includes.video.player')
 
@@ -63,84 +57,4 @@
         </div>
 
     </main>
-    <script>
-        function countdownTimer(targetDateStr) {
-            return {
-                targetTimestamp: new Date(targetDateStr).getTime(),
-                days: 0,
-                hours: 0,
-                minutes: 0,
-                seconds: 0,
-                isExpired: false,
-                timer: null,
-
-                init() {
-                    this.update();
-                    this.timer = setInterval(() => {
-                        this.update();
-                    }, 1000);
-                },
-
-                update() {
-                    const now = new Date().getTime();
-                    const diff = this.targetTimestamp - now;
-
-                    if (diff <= 0) {
-                        this.isExpired = true;
-                        this.days = 0;
-                        this.hours = 0;
-                        this.minutes = 0;
-                        this.seconds = 0;
-                        clearInterval(this.timer);
-                        return;
-                    }
-
-                    this.days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                    this.hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    this.minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                    this.seconds = Math.floor((diff % (1000 * 60)) / 1000);
-                }
-            };
-        }
-
-        function videoInfo() {
-            return {
-                isPlaying: false,
-                FrameUrl: '',
-                closePlayer: false,
-                isLoading: false,
-                playMovie(frameUrl) {
-                    this.isPlaying = true;
-                    this.isLoading = true;
-                    this.FrameUrl = frameUrl;
-                },
-                cancelPlay() {
-                    this.isPlaying = false;
-                    this.FrameUrl = '';
-                    this.closePlayer = false;
-                    this.isLoading = false;
-                }
-            };
-        }
-
-        function manageWatchList() {
-            return {
-                watchlater: Alpine.$persist([]),
-                removeFromWatchLater(vId) {
-                    this.watchlater = this.watchlater.filter((vid) => vid.id !== vId);
-                },
-                addToWatchLater() {
-                    this.watchlater.unshift({
-                        title: "{{ $video->title ?? $video->name }}",
-                        id: {{ $video->id }},
-                        type: "{{ isset($video->name) ? 'tv' : 'movie' }}",
-                        poster: "{{ $video->poster_path ?? null }}"
-                    });
-                },
-                isWatchLater(vId) {
-                    return (this.watchlater.filter((vid) => vid.id === vId).length === 1);
-                }
-            };
-        }
-    </script>
 @stop

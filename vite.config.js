@@ -3,29 +3,31 @@ import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import fullReload from "vite-plugin-full-reload";
 
+const resolvePath = (relativePath) => path.resolve(__dirname, relativePath);
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [tailwindcss(), fullReload(["./resources/views/**/*.blade.php"])],
-  base: mode === "production" ? "/build/" : "/",
-  root: path.resolve(__dirname, "./resources/app"),
+  root: resolvePath("./resources/app"),
   server: {
     strictPort: true,
     port: 5173,
   },
   build: {
-    outDir: path.resolve(__dirname, "./public/build"),
+    outDir: resolvePath("./public/build"),
     emptyOutDir: true,
     manifest: true,
     rollupOptions: {
       input: [
-        path.resolve(__dirname, "./resources/app/app.js"),
-        path.resolve(__dirname, "./resources/app/app.css"),
+        resolvePath("./resources/app/app.js"),
+        resolvePath("./resources/app/app.css"),
       ],
     },
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./resources/app"),
+      "@": resolvePath("./resources/app"),
     },
   },
+  base: mode === "production" ? "/build/" : "/",
 }));

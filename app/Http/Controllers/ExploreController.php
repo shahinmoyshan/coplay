@@ -156,7 +156,7 @@ class ExploreController
 
         // Return a response containing the rendered view with the explored content.
         // The title of the page is set to the title parameter.
-        return fireline('explore', [
+        return fire('explore', [
             'heading' => __('Explore:') . ' <u>' . $title . '</u> ' . __($type == 'movie' ? 'Movies' : 'TV Series'),
             'paginator' => $pagination
         ]);
@@ -199,6 +199,6 @@ class ExploreController
         unset($result['combined_credits']);
 
         // Return a response containing the rendered view with the person's information and filmography.
-        return fireline('people', ['info' => $result, 'collection' => $viewModel->toArray()]);
+        return fire('people', ['info' => $result, 'collection' => $viewModel->toArray()]);
     }
 }

@@ -8,13 +8,6 @@ return [
     'disclaimer' => 'We does not host any files, it merely links to 3rd party services. CoPlay is not responsible for any media files shown by the video providers', // Site disclaimer notice
     'copyright' => '&copy; 2025 all right reserved.', // Site copyright text
 
-    // Color settings
-    'color' => [
-        // available colors: https://tailwindcss.com/docs/colors
-        'primary' => 'gray', // Primary color (Background and Text)
-        'accent' => 'amber', // Accent/Brand color
-    ],
-
     // Site Features
     'features' => [
         'auto_embed' => true, // Enable Auto Embeds support

@@ -15,7 +15,12 @@
             <img src="{{ $video->getImageUrl('w342') . $video->poster_path }}" alt="" class="w-full bg-primary-900">
         @endisset
         <div class="mb-2 py-3 px-4 rounded-b text-primary-300 bg-primary-800 grid grid-cols-2 gap-2 text-center"
-            x-data="manageWatchList( /** time: {{ microtime() }} */ )">
+            x-data="manageWatchList({{ json_encode([
+                'title' => $video->title ?? $video->name,
+                'id' => $video->id,
+                'type' => isset($video->name) ? 'tv' : 'movie',
+                'poster' => $video->poster_path ?? null,
+            ]) }})">
             <div>
                 <button x-show="isWatchLater({{ $video->id }})"
                     x-on:click="removeFromWatchLater({{ $video->id }})">

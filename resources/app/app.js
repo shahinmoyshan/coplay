@@ -12,14 +12,10 @@
  */
 
 import "./app.css";
-
 import Alpine from "alpinejs";
-
 import axios from "axios";
-
 import persist from "@alpinejs/persist";
 import fireline from "fireline";
-import NProgress from "nprogress";
 import focus from "@alpinejs/focus";
 
 document.addEventListener("alpine:init", () => {
@@ -62,7 +58,10 @@ document.addEventListener("alpine:init", () => {
         await includeSwiperLibrary();
 
         this.$nextTick(() => {
-          slider = new Swiper(this.$el.querySelector(".swiper"), {
+          const el = this.$el.querySelector(".swiper");
+          if (!el) return;
+
+          slider = new Swiper(el, {
             modules: SwiperModules,
             on: {
               init: this.updateNavigation.bind(this),
@@ -78,7 +77,7 @@ document.addEventListener("alpine:init", () => {
       },
       destroy() {
         // Destroy the Swiper instance
-        slider.destroy();
+        slider?.destroy();
 
         // Send it to the garbage collector
         slider = undefined;
@@ -98,30 +97,96 @@ document.addEventListener("alpine:init", () => {
     };
   });
 
+  Alpine.data("countdownTimer", (targetDateStr) => ({
+    targetTimestamp: new Date(targetDateStr).getTime(),
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    isExpired: false,
+    timer: null,
+
+    init() {
+      this.update();
+      this.timer = setInterval(() => {
+        this.update();
+      }, 1000);
+    },
+
+    destroy() {
+      clearInterval(this.timer);
+    },
+
+    update() {
+      const now = new Date().getTime();
+      const diff = this.targetTimestamp - now;
+
+      if (diff <= 0) {
+        this.isExpired = true;
+        this.days = 0;
+        this.hours = 0;
+        this.minutes = 0;
+        this.seconds = 0;
+        clearInterval(this.timer);
+        return;
+      }
+
+      this.days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      this.hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      this.minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      this.seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    },
+  }));
+
+  Alpine.data("videoInfo", () => ({
+    isPlaying: false,
+    FrameUrl: "",
+    closePlayer: false,
+    isLoading: false,
+    playMovie(frameUrl) {
+      this.isPlaying = true;
+      this.isLoading = true;
+      this.FrameUrl = frameUrl;
+    },
+    cancelPlay() {
+      this.isPlaying = false;
+      this.FrameUrl = "";
+      this.closePlayer = false;
+      this.isLoading = false;
+    },
+  }));
+
+  Alpine.data("manageWatchList", (video = null) => ({
+    watchlater: Alpine.$persist([]),
+    removeFromWatchLater(vId) {
+      this.watchlater = this.watchlater.filter((vid) => vid.id !== vId);
+    },
+    addToWatchLater() {
+      if (!video || this.isWatchLater(video.id)) return;
+      this.watchlater.unshift(video);
+    },
+    isWatchLater(vId) {
+      return this.watchlater.some((vid) => vid.id === vId);
+    },
+  }));
+
   // Active Automatically intercept links.
-  window.FireLine.settings.interceptLinks = true;
-});
-
-document.addEventListener("fireStart", () => {
-  NProgress.start();
-});
-
-document.addEventListener("fireEnd", () => {
-  NProgress.done();
-  window.scrollTo({ top: 0 });
-});
-
-document.addEventListener("fireError", () => {
-  NProgress.done();
+  Object.assign(window.FireLine.settings, {
+    targetEl: "#app > div",
+    csrfToken: document.querySelector('meta[name="csrf-token"]')?.content,
+    interceptLinks: true,
+    progressBar: true,
+    progressColor: "var(--color-accent-600)",
+  });
 });
 
 document.addEventListener("fireError", () => {
   window.FireLine.context.replaceHtml(
     `<div>
         <div class="mx-auto w-8/12 sm:w-6/12 md:w-5/12 lg:w-4/12 xl:w-3/12 text-center my-16">
-            <h2 style="color: --color-amber-400" class="text-6xl font-semibold mb-4">Oops!</h2>
-            <p style="color: --color-primary-300" class="text-xl mb-4">Something Wen\'t Wrong, Please Try Again Later.</p>
-            <button x-on:click="$fire.reload()" style="color: var(--color-amber-400)">&larr; Go Back</button>
+            <h2 style="color: var(--color-accent-400)" class="text-6xl font-semibold mb-4">Oops!</h2>
+            <p style="color: var(--color-primary-300)" class="text-xl mb-4">Something Went Wrong, Please Try Again Later.</p>
+            <button x-on:click="$fire.reload()" style="color: var(--color-accent-400)">&larr; Go Back</button>
         </div>
     </div>`,
   );

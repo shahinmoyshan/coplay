@@ -143,7 +143,7 @@ class Embed implements IEmbed
         }
 
         // Encrypt the parameters with the hash class
-        $encryptedParams = hashing()->encrypt(
+        $encryptedParams = hasher()->encrypt(
             json_encode(['id' => $id, 'type' => $type, 'segment' => $segment])
         );
 

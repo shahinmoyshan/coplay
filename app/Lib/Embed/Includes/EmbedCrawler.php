@@ -95,7 +95,7 @@ class EmbedCrawler implements IEmbedCrawler
         // decrypt the token
         $token = json_decode(
             // use the application's hash service to decrypt the token
-            hashing()->decrypt($token),
+            hasher()->decrypt($token),
             true
         );
 

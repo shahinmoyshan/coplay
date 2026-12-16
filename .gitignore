@@ -1,6 +1,11 @@
 .vscode
 .env
-vendor
+.cursor
+.codex
+.idea
+.flint
+.DS_Store
+/vendor
 node_modules
 composer.lock
 package-lock.json

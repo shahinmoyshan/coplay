@@ -6,8 +6,9 @@
     "license": "MIT",
     "require": {
         "php": ">=8.2",
-        "tinymvc/tinycore": "^3.0",
-        "voku/portable-ascii": "^2.0"
+        "tinymvc/tinycore": "^4.3",
+        "tinymvc/fireline-php": "^1.1",
+        "voku/portable-ascii": "^2.1"
     },
     "authors": [
         {
@@ -17,7 +18,7 @@
     ],
     "autoload": {
         "psr-4": {
-            "App\\": "./app"
+            "App\\": "app/"
         },
         "files": [
             "./bootstrap/helpers.php"
@@ -31,18 +32,42 @@
         "ext-curl": "Required for the HTTP client.",
         "ext-fileinfo": "Required for upload and file MIME detection.",
         "ext-gd": "Required for image manipulation.",
-        "ext-pdo_sqlite": "Required for the default sqlite cache, lock, and queue drivers.",
-        "ext-redis": "Required for redis cache, lock, and queue drivers."
+        "ext-pdo_sqlite": "Required when the database connection uses SQLite.",
+        "ext-redis": "Required for Redis cache, lock, session, and queue drivers."
     },
     "scripts": {
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
+        "post-autoload-dump": [
+            "@php spark package:discover --ansi"
+        ],
+         "post-update-cmd": [
+            "@php spark vendor:publish --tag=spark-assets --ansi --force"
+        ],
         "post-create-project-cmd": [
-            "@php spark key:generate"
-        ]
+            "@php spark key:generate --ansi",
+            "@php spark migrate --ansi"
+        ],
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php spark key:generate",
+            "@php spark migrate --force",
+            "npm install  --ignore-scripts",
+            "npm run build"
+        ],
+        "test": "@php test"
     },
     "config": {
         "optimize-autoloader": true
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "tinymvc/ember": "^1.0"
     }
 }

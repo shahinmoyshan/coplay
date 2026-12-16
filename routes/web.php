@@ -32,7 +32,7 @@ Route::get('/movie/{slug?}', [HomeController::class, 'movie'])
 Route::get('/tv/{slug?}', [HomeController::class, 'tv'])
     ->name('tv');
 
-Route::fireline('/watchlist', 'watchlater')
+Route::fire('/watchlist', 'watchlater')
     ->name('watchlist');
 
 Route::get('/api', [HomeController::class, 'api'])
