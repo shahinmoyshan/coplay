@@ -1,15 +1,10 @@
-@php
-    $isTv = isset($video->name) && !isset($video->title);
-    $year = date('Y', strtotime(strval($video->release_date ?? $video->first_air_date)));
-@endphp
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Watch {{ $video->title ?? $video->name }} ({{ $year }}) Free Online in {{ cms('title') }}
-    </title>
+    <title>{{ $payload->pageTitle() }}</title>
     <style>
         [x-cloak] {
             display: none !important;
@@ -44,7 +39,7 @@
     @vite(['app.css', 'app.js'])
 </head>
 
-<body class="bg-primary-900 group text-primary-50 font-sans relative w-full min-h-screen" x-data="embedManager()">
+<body class="bg-primary-900 group text-primary-50 font-sans relative w-full min-h-screen" x-data="embedManager(@js($payload->toPlayerConfig()))">
 
     @include('embed.parts.controls')
     @include('embed.parts.servers')
@@ -55,78 +50,100 @@
         scrolling="yes" allowfullscreen></iframe>
 
     <script>
-        function embedManager() {
+        function embedManager(cfg) {
+            const usePersist = cfg.remember && typeof Alpine !== 'undefined' && typeof Alpine.$persist === 'function';
+
             return {
                 isLoading: false,
                 serverOpen: false,
                 episodeOpen: false,
                 frameUrl: '',
-                isTv: {!! $isTv ? 'true' : 'false' !!},
-                links: {!! json_encode($video->links) !!},
-                seasons: {!! $isTv ? json_encode($video->seasons) : '[]' !!},
-                episodes: {!! $isTv ? json_encode($video->episodes) : '[]' !!},
-                season: {!! $isTv
-                    ? (request()->query('remember') == 1
-                        ? "Alpine.\$persist({$video->season}).using(sessionStorage).as(\"se_{$video->id}\")"
-                        : $video->season)
-                    : '0' !!},
-                episode: {!! $isTv
-                    ? (request()->query('remember') == 1
-                        ? "Alpine.\$persist({$video->episode}).using(sessionStorage).as(\"se_{$video->season}_ep_{$video->id}\")"
-                        : $video->episode)
-                    : '0' !!},
-                video_poster: '{!! $video->poster_path !!}',
-                video_backdrop: '{!! $video->backdrop_path !!}',
-                default_play: {!! json_encode($video->links[0]) !!},
-                embed_url: '{!! route_url('embed', ['type' => $isTv ? 'tv' : 'movie', 'id' => $video->id]) !!}',
-                serverId: {!! request()->query('remember') == 1
-                    ? 'Alpine.$persist("' . $video->links[0]['id'] . '").using(sessionStorage).as("server_' . $video->id . '")'
-                    : '"' . $video->links[0]['id'] . '"' !!},
-                remember: {!! request()->query('remember') == 1 ? 'true' : 'false' !!},
-                title: {!! json_encode($video->title ?? $video->name) !!},
-                year: "{!! $year !!}",
+                isTv: cfg.isTv,
+                links: cfg.links,
+                seasons: cfg.seasons,
+                episodes: cfg.episodes,
+                season: cfg.isTv
+                    ? (usePersist
+                        ? Alpine.$persist(cfg.initialSeason).using(sessionStorage).as(`se_${cfg.mediaId}`)
+                        : cfg.initialSeason)
+                    : 0,
+                episode: cfg.isTv
+                    ? (usePersist
+                        ? Alpine.$persist(cfg.initialEpisode).using(sessionStorage).as(`se_${cfg.initialSeason}_ep_${cfg.mediaId}`)
+                        : cfg.initialEpisode)
+                    : 0,
+                video_poster: cfg.videoPoster,
+                video_backdrop: cfg.videoBackdrop,
+                default_play: cfg.defaultPlay,
+                embed_url: cfg.embedUrl,
+                serverId: usePersist
+                    ? Alpine.$persist(cfg.initialServerId).using(sessionStorage).as(`server_${cfg.mediaId}`)
+                    : cfg.initialServerId,
+                remember: cfg.remember,
+                title: cfg.title,
+                year: cfg.year,
                 nextEp: null,
                 prevEp: null,
                 init() {
                     this.autoPlay();
                 },
                 playVideo(link) {
-                    this.isLoading = true, this.serverId = link.id, this.setFrameUrl(link.source)
+                    if (!link) return;
+                    this.isLoading = true;
+                    this.serverId = link.id;
+                    this.setFrameUrl(link.source);
                 },
                 setFrameUrl(url) {
-                    this.frameUrl = (this.isTv && url.includes("/embed/") && url.includes("?play=") ? (url + "&season=" +
-                        this.season + "&episode=" + this.episode) : url)
+                    this.frameUrl = (this.isTv && url.includes('/embed/') && url.includes('?play='))
+                        ? `${url}&season=${this.season}&episode=${this.episode}`
+                        : url;
                 },
                 switchServer(link) {
-                    (this.serverId != link.id && (this.playVideo(link))),
+                    if (this.serverId !== link.id) {
+                        this.playVideo(link);
+                    }
                     this.serverOpen = false;
                 },
                 startCurrentFrame() {
-                    this.playVideo(this.links.filter((link) => link.id == this.serverId)[0] ?? this.default_play)
+                    const match = this.links.find((link) => link.id === this.serverId);
+                    this.playVideo(match ?? this.default_play);
                 },
                 updateEpisodePaginator() {
-                    this.nextEp = this.episodes.filter((ep) => ep.episode_number == (this.episode + 1))[0] ?? null,
-                        this.prevEp = this.episodes.filter((ep) => ep.episode_number == (this.episode - 1))[0] ?? null
+                    this.nextEp = this.episodes.find((ep) => ep.episode_number === (this.episode + 1)) ?? null;
+                    this.prevEp = this.episodes.find((ep) => ep.episode_number === (this.episode - 1)) ?? null;
                 },
                 switchEpisode(ep) {
-                    (this.episode != ep.episode_number && (this.links = ep.links, this.episode = ep.episode_number, this
-                        .default_play = this.links[0], this.startCurrentFrame(), this.updateEpisodePaginator())),
-                    this.episodeOpen = false
+                    if (this.episode !== ep.episode_number) {
+                        this.links = ep.links;
+                        this.episode = ep.episode_number;
+                        this.default_play = this.links[0] ?? this.default_play;
+                        this.startCurrentFrame();
+                        this.updateEpisodePaginator();
+                    }
+                    this.episodeOpen = false;
                 },
                 autoPlay() {
-                    (this.isTv && (this.links = this.episodes.filter((ep) => ep.episode_number == this.episode)[0].links,
-                        this.default_play = this.links[0])),
-                    (this.isTv && this.updateEpisodePaginator()),
-                    this.startCurrentFrame()
+                    if (this.isTv) {
+                        const activeEp = this.episodes.find((ep) => ep.episode_number === this.episode) ?? this.episodes[0];
+                        if (activeEp) {
+                            this.episode = activeEp.episode_number;
+                            this.links = activeEp.links;
+                            this.default_play = this.links[0] ?? this.default_play;
+                        }
+                        this.updateEpisodePaginator();
+                    }
+                    this.startCurrentFrame();
                 },
                 switchSeason(se) {
-                    (this.season != se.season_number && (this.season = se.season_number, this.isLoading = true, (window
-                        .location = this.embed_url + "?season=" + se.season_number + (this.remember ?
-                            "&remember=1" : "")))),
-                    this.episodeOpen = false
+                    if (this.season !== se.season_number) {
+                        this.season = se.season_number;
+                        this.isLoading = true;
+                        window.location = `${this.embed_url}?season=${se.season_number}${this.remember ? '&remember=1' : ''}`;
+                    }
+                    this.episodeOpen = false;
                 }
-            }
-        };
+            };
+        }
     </script>
 </body>
 

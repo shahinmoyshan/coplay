@@ -1,15 +1,14 @@
 <section class="relative h-72 sm:h-80 md:h-96 lg:h-120 xl:h-128" :class="!isPlaying && 'cursor-pointer'"
     x-data='{
-    /** time: {{ microtime() }} */
-    {!! $isTv
-        ? "season: Alpine.\$persist({$video->number_of_seasons}).using(sessionStorage).as(\"se_{$video->id}\"),"
-        : '' !!}
+    @if ($video->isTv())
+        season: Alpine.$persist({{ $video->numberOfSeasons }}).using(sessionStorage).as("se_{{ $video->id() }}"),
+    @endif
     frameUrl() {
-        return "{{ route_url('embed', ['type' => $isTv ? 'tv' : 'movie', 'id' => $video->id]) }}" + "?related=1&remember=1" {{ $isTv ? '+"&season=" + this.season' : '' }}
+        return "{{ route_url('embed', ['type' => $video->type(), 'id' => $video->id()]) }}" + "?related=1&remember=1" {{ $video->isTv() ? '+"&season=" + this.season' : '' }}
     },
 }'>
-    @if (isset($isInFuture) && $isInFuture)
-        <div x-data="countdownTimer('{{ $releaseDateString }}')" class="w-full h-full">
+    @if ($video->isUpcoming() && $video->summary->releaseDate !== null)
+        <div x-data="countdownTimer(@js($video->summary->releaseDate))" class="w-full h-full">
             <template x-if="!isExpired">
                 <div
                     class="z-30 w-full h-full relative justify-center flex flex-col items-center bg-primary-900/20 rounded-md shadow-2xl backdrop-blur-sm text-center">
@@ -72,8 +71,10 @@
     </div>
     <div :class="isPlaying ? 'bg-primary-900/50' : 'bg-primary-900/20'" @click="!isPlaying && playMovie(frameUrl())"
         class="absolute z-20 inset-0 w-full h-full bx-shadow"></div>
-    <img :class="isPlaying && 'sm:blur-sm'" class="absolute inset-0 w-full h-full object-cover z-10"
-        src="{{ $video->getImageUrl('w1280') . $video->backdrop_path }}" alt="">
+    @if ($backdropUrl = $video->summary->backdropUrl('w1280'))
+        <img :class="isPlaying && 'sm:blur-sm'" class="absolute inset-0 w-full h-full object-cover z-10"
+            src="{{ $backdropUrl }}" alt="{{ $video->title() }}">
+    @endif
     <div x-show="isPlaying" x-cloak class="group container px-0 z-30 w-full h-full absolute inset-0">
         <button @click="cancelPlay()" x-show="closePlayer" x-cloak
             class="hidden group-hover:block absolute z-30 top-0 md:top-1 right-2 sm:right-5 md:right-10 p-1 md:p-2 hover:text-primary-300 left-auto text-primary-200">

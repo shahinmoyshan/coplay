@@ -1,5 +1,5 @@
 @php
-    $title = 'Watchlist: ' . cms('title') . ' - ' . config('tagline');
+    $title = 'Watchlist: ' . cms('title') . ' - ' . cms('tagline');
 @endphp
 
 @section('title', $title)
@@ -9,7 +9,6 @@
     <main class="container my-5" x-data="{
         watchlater: $persist([]),
         filter: 'all',
-        /** time: {{ microtime() }} */
     }">
         <template x-if="watchlater.length > 0">
             <div>
@@ -35,7 +34,7 @@
             </div>
         </template>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-            <template x-for="(video, index) in watchlater">
+            <template x-for="video in watchlater" :key="video.type + '-' + video.id">
                 <div x-cloak x-show="['all', video.type].includes(filter)" class="mt-8">
                     @include('includes.alpine-card')
                 </div>

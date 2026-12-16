@@ -9,7 +9,9 @@
 @section('content')
     <main class="container my-5">
 
-        <h2 class="text-center text-3xl font-semibold text-primary-200 mb-2">{!! $heading !!}</h2>
+        <h2 class="text-center text-3xl font-semibold text-primary-200 mb-2">
+            {{ __('Explore:') }} <u>{{ $filterTitle }}</u> {{ $mediaLabel }}
+        </h2>
 
         @php
             $links = $paginator->links(

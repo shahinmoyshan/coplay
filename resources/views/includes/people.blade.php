@@ -1,6 +1,5 @@
-@if (is_array($people) && !empty($people))
+@if (!empty($people))
     <section class="mt-8" x-data="swiper({
-        /** time: {{ microtime() }} */
         slidesPerView: 2,
         spaceBetween: 16,
         breakpoints: {
@@ -43,7 +42,7 @@
             <div class="swiper-wrapper">
                 @foreach ($people as $person)
                     <div class="swiper-slide">
-                        <x-person :person="$person" />
+                        <x-person :$person />
                     </div>
                 @endforeach
             </div>

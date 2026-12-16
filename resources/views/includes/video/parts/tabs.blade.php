@@ -2,7 +2,7 @@
     <button x-on:click="tabOpen = 'details'"
         :class="'border-b-4 text-lg font-semibold ' + (tabOpen === 'details' ? 'text-primary-50 border-accent-400' :
             'text-primary-400 hover:text-primary-200 border-transparent')">{{ __('Details') }}</button>
-    @if ($isTv && isset($video->seasons))
+    @if ($video->isTv() && !empty($video->seasons))
         <button x-on:click="tabOpen = 'season'"
             :class="'border-b-4 text-lg font-semibold ml-4 ' + (tabOpen === 'season' ? 'text-primary-50 border-accent-400' :
                 'text-primary-400 hover:text-primary-200 border-transparent')">{{ __('Seasons') }}</button>

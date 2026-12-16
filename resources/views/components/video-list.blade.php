@@ -1,19 +1,9 @@
-@use('Spark\Support\Str')
 @props(['video', 'key' => null])
 
-@php
-    $isTv = isset($video->name) && !isset($video->title);
-    if ($isTv) {
-        $slug = home_url('/tv/' . Str::slug($video->name) . '-' . $video->id);
-    } else {
-        $slug = home_url('/movie/' . Str::slug($video->title) . '-' . $video->id);
-    }
-@endphp
-
 <div class="flex group text-primary-400 mt-2">
-    <a href="{{ $slug }}" class="w-32 sm:w-36 md:w-40">
-        @if (isset($video->poster_path) && !empty($video->poster_path))
-            <img src="{{ $video->getImageUrl('w154') . $video->poster_path }}" alt="poster"
+    <a href="{{ $video->url() }}" class="w-32 sm:w-36 md:w-40">
+        @if ($posterUrl = $video->posterUrl('w154'))
+            <img src="{{ $posterUrl }}" alt="{{ $video->title }}"
                 class="group-hover:opacity-75 rounded-md w-full object-cover transition ease-in-out duration-150">
         @else
             <div class="text-primary-400 opacity-25">
@@ -27,29 +17,18 @@
     </a>
     <div class="w-full px-4 flex flex-col justify-between text-sm">
         <div>
-            <a href="{{ $slug }}"
-                class="flex items-start text-primary-200 font-semibold">{{ $isTv ? $video->name : $video->title }}</a>
-            <span
-                class="text-primary-400 block my-0.5">{{ carbon(strval($isTv ? $video->first_air_date : $video->release_date))->format('d M, Y') }}</span>
-            <p class="text-xs">
-                {!! $video->genres(
-                    fn($genres) => join(
-                        ', ',
-                        array_map(
-                            fn($id, $title) => sprintf(
-                                '<a class="hover:text-accent-500" href="%s">%s</a>',
-                                route_url('genre', [
-                                    'type' => $isTv ? 'tv' : 'movie',
-                                    'slug' => Str::slug($title ?? '') . '-' . $id,
-                                ]),
-                                $title,
-                            ),
-                            array_keys($genres),
-                            array_values($genres),
-                        ),
-                    ),
-                ) !!}
-            </p>
+            <a href="{{ $video->url() }}" class="flex items-start text-primary-200 font-semibold">{{ $video->title }}</a>
+            @if ($date = $video->formattedReleaseDate())
+                <span class="text-primary-400 block my-0.5">{{ $date }}</span>
+            @endif
+            @if (!empty($video->genres))
+                <p class="text-xs">
+                    @foreach ($video->genres as $genre)
+                        <a class="hover:text-accent-500"
+                            href="{{ $genre->url($video->type) }}">{{ $genre->name }}</a>@unless ($loop->last), @endunless
+                    @endforeach
+                </p>
+            @endif
         </div>
         @isset($key)
             <span class="text-primary-400 text-2xl font-light mr-1">{{ $key }}</span>

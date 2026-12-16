@@ -1,4 +1,4 @@
-<div x-data="{ openShare: false, /** time: {{ microtime() }} */ }">
+<div x-data="{ openShare: false }">
     <button x-on:click="openShare = true" class="text-primary-400 hover:text-primary-300 transition">
         <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
             <path fill="currentColor"
@@ -22,7 +22,7 @@
                 </button>
             </div>
             <div class="grid grid-cols-5 gap-1 sm:gap-2 md:gap-3 my-2">
-                <a target="_blank" href="https://www.facebook.com/sharer.php?u={{ request_url() }}"
+                <a target="_blank" href="https://www.facebook.com/sharer.php?u={{ urlencode((string) request_url()) }}"
                     class="p-1 block opacity-75 hover:opacity-100 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="fill-current text-primary-200" viewBox="0 0 24 24">
                         <path
@@ -31,7 +31,7 @@
                     </svg>
                 </a>
                 <a target="_blank"
-                    href="https://twitter.com/share?url={{ request_url() }}&text={{ $video->title ?? $video->name }}"
+                    href="https://twitter.com/share?url={{ urlencode((string) request_url()) }}&text={{ urlencode($video->title()) }}"
                     class="p-1 block opacity-75 hover:opacity-100 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="fill-current text-primary-200" viewBox="0 0 24 24">
                         <path
@@ -40,7 +40,7 @@
                     </svg>
                 </a>
                 <a target="_blank"
-                    href="https://www.linkedin.com/shareArticle?url={{ request_url() }}&title={{ $video->title ?? $video->name }}"
+                    href="https://www.linkedin.com/shareArticle?url={{ urlencode((string) request_url()) }}&title={{ urlencode($video->title()) }}"
                     class="p-1 block opacity-75 hover:opacity-100 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="fill-current text-primary-200" viewBox="0 0 24 24">
                         <circle cx="4.983" cy="5.009" r="2.188"></circle>
@@ -50,7 +50,7 @@
                     </svg>
                 </a>
                 <a target="_blank"
-                    href="https://www.tumblr.com/share/link?url={{ request_url() }}&name={{ $video->title ?? $video->name }}"
+                    href="https://www.tumblr.com/share/link?url={{ urlencode((string) request_url()) }}&name={{ urlencode($video->title()) }}"
                     class="p-1 block opacity-75 hover:opacity-100 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="fill-current text-primary-200" viewBox="0 0 24 24">
                         <path
@@ -59,7 +59,7 @@
                     </svg>
                 </a>
                 <a target="_blank"
-                    href="https://reddit.com/submit?url={{ request_url() }}&title={{ $video->title ?? $video->name }}"
+                    href="https://reddit.com/submit?url={{ urlencode((string) request_url()) }}&title={{ urlencode($video->title()) }}"
                     class="p-1 block opacity-75 hover:opacity-100 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="fill-current text-primary-200" viewBox="0 0 24 24">
                         <circle cx="9.67" cy="13" r="1.001"></circle>
@@ -75,7 +75,7 @@
             @if (is_feature_enabled('api'))
                 <textarea x-on:click="navigator.clipboard.writeText($refs.embed.value) && alert('{{ __('Embed Copied') }}');"
                     x-ref="embed"
-                    class="cursor-pointer hover:bg-primary-800 mt-4 w-full h-24 rounded-md outline-none bg-primary-800/75 resize-none p-4 text-sm"><iframe src="{{ route_url('embed', ['type' => $isTv ? 'tv' : 'movie', 'id' => $video->id]) }}" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen></iframe></textarea>
+                    class="cursor-pointer hover:bg-primary-800 mt-4 w-full h-24 rounded-md outline-none bg-primary-800/75 resize-none p-4 text-sm"><iframe src="{{ route_url('embed', ['type' => $video->type(), 'id' => $video->id()]) }}" width="100%" height="100%" frameborder="0" scrolling="no" allowfullscreen></iframe></textarea>
             @endif
         </div>
     </div>

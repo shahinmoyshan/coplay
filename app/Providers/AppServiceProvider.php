@@ -2,29 +2,30 @@
 
 namespace App\Providers;
 
+use App\Services\Embed\EmbedConfigService;
+use App\Services\Embed\EmbedResolverService;
+use App\Services\Embed\EmbedService;
+use App\Services\Tmdb\EpisodeFilterService;
+use App\Services\Tmdb\TmdbCacheService;
+use App\Services\Tmdb\TmdbHttpClient;
+use App\Services\Tmdb\TmdbService;
 use Spark\Foundation\Providers\ServiceProvider;
 
-/**
- * This file contains the service providers for the web application.
- */
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Registers services in the application container.
-     *
-     * @return void
-     */
     public function register(): void
     {
+        $this->app->singleton(TmdbHttpClient::class);
+        $this->app->singleton(TmdbCacheService::class);
+        $this->app->singleton(EpisodeFilterService::class);
+        $this->app->singleton(TmdbService::class);
+
+        $this->app->singleton(EmbedConfigService::class);
+        $this->app->singleton(EmbedResolverService::class);
+        $this->app->singleton(EmbedService::class);
     }
 
-    /**
-     * Boots the service provider.
-     *
-     * @return void
-     */
     public function boot(): void
     {
-        // i am bootstrapping services
     }
 }

@@ -117,7 +117,7 @@ return [
             "movie" => "?video_id={tmdb}&tmdb=1",
             "tv" => "?video_id={tmdb}&tmdb=1&season={season}&episode={episode}"
         ],
-        "callback" => '$url = $config->replaceEmbedUrlSegments($embedSource); $resp = http(url: $url); $resp->ok() && redirect($resp->body());',
+        "callback" => "superembed",
         "priority" => 55,
         "name" => "Mirror Alt",
         "quality" => "720p",

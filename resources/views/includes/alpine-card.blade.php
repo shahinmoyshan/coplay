@@ -1,6 +1,6 @@
-<a :href="video.type + '/-' + video.id">
+<a :href="'/' + video.type + '/-' + video.id">
     <template x-if="video.poster">
-        <img :src="'https://image.tmdb.org/t/p/w185' + video.poster" alt="poster"
+        <img :src="'https://image.tmdb.org/t/p/w185' + video.poster" :alt="video.title"
             class="hover:opacity-75 w-full rounded-md transition ease-in-out duration-150">
     </template>
     <template x-if="!video.poster">
@@ -14,6 +14,6 @@
     </template>
 </a>
 <div class="mt-2">
-    <a :href="video.type + '/-' + video.id" class="mt-2 hover:text-primary-300"
-        x-html="video.title + ' ('+ (video.type == 'movie' ? 'Movie' : 'Tv') +')'"></a>
+    <a :href="'/' + video.type + '/-' + video.id" class="mt-2 hover:text-primary-300"
+        x-text="video.title + ' (' + (video.type === 'movie' ? 'Movie' : 'Tv') + ')'"></a>
 </div>

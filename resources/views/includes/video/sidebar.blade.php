@@ -1,29 +1,23 @@
 @use('Spark\Support\Str')
-@php
-    $isTv ??= false;
-@endphp
+
 <div class="max-w-sm mx-auto mb-8 md:mb-0 md:w-4/12 lg:w-3/12">
 
     <h2 class="md:hidden mb-4 text-2xl font-bold text-center">
-        {{ $title }}
-        <span
-            class="text-primary-400 font-semibold">({{ carbon(strval($isTv ? $video->first_air_date : $video->release_date))->format('Y') }})</span>
+        {{ $video->title() }}
+        @if ($year = $video->summary->releaseYear())
+            <span class="text-primary-400 font-semibold">({{ $year }})</span>
+        @endif
     </h2>
 
     <div class="border border-primary-700 text-center md:text-left">
-        @isset($video->poster_path)
-            <img src="{{ $video->getImageUrl('w342') . $video->poster_path }}" alt="" class="w-full bg-primary-900">
-        @endisset
+        @if ($posterUrl = $video->summary->posterUrl('w342'))
+            <img src="{{ $posterUrl }}" alt="{{ $video->title() }}" class="w-full bg-primary-900">
+        @endif
         <div class="mb-2 py-3 px-4 rounded-b text-primary-300 bg-primary-800 grid grid-cols-2 gap-2 text-center"
-            x-data="manageWatchList({{ json_encode([
-                'title' => $video->title ?? $video->name,
-                'id' => $video->id,
-                'type' => isset($video->name) ? 'tv' : 'movie',
-                'poster' => $video->poster_path ?? null,
-            ]) }})">
+            x-data="manageWatchList(@js($video->summary->toWatchlistPayload()))">
             <div>
-                <button x-show="isWatchLater({{ $video->id }})"
-                    x-on:click="removeFromWatchLater({{ $video->id }})">
+                <button x-show="isWatchLater({{ $video->id() }})"
+                    x-on:click="removeFromWatchLater({{ $video->id() }})">
                     <svg xmlns="http://www.w3.org/2000/svg" class="m-auto fill-current text-primary-200" width="30"
                         height="30" viewBox="0 0 24 24">
                         <path
@@ -32,7 +26,7 @@
                     </svg>
                     <span class="text-xs hidden md:block">{{ __('Remove') }}</span>
                 </button>
-                <button x-show="!isWatchLater({{ $video->id }})" x-on:click="addToWatchLater({{ $video->id }})"
+                <button x-show="!isWatchLater({{ $video->id() }})" x-on:click="addToWatchLater({{ $video->id() }})"
                     class="text-primary-400 hover:text-primary-300 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="m-auto fill-current" width="30" height="30"
                         viewBox="0 0 24 24">
@@ -46,7 +40,7 @@
             </div>
             @include('includes.video.parts.share')
         </div>
-        @if (!empty($video->status) && strtolower($video->status) !== 'released')
+        @if ($video->status !== null && strtolower($video->status) !== 'released')
             <p class="text-center px-4 uppercase text-primary-300 text-sm italic font-semibold">
                 ({{ $video->status }})
             </p>
@@ -59,120 +53,63 @@
                         d="M17.56 21a1 1 0 01-.46-.11L12 18.22l-5.1 2.67a1 1 0 01-1.45-1.06l1-5.63-4.12-4a1 1 0 01-.25-1 1 1 0 01.81-.68l5.7-.83 2.51-5.13a1 1 0 011.8 0l2.54 5.12 5.7.83a1 1 0 01.81.68 1 1 0 01-.25 1l-4.12 4 1 5.63a1 1 0 01-.4 1 1 1 0 01-.62.18z"
                         data-name="star"></path>
                 </svg>
-                <span class="text-primary-300">{{ $video->vote_average * 10 }}%</span>
+                <span class="text-primary-300">{{ $video->summary->voteAverage * 10 }}%</span>
             </div>
         </div>
-        <div class="border-t py-2 px-4 border-primary-800">
-            <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Genres') }}</p>
-            <div class="text-primary-300 text-sm">
-                {!! $video->genres(
-                    fn($genres) => join(
-                        ', ',
-                        array_map(
-                            fn($id, $title) => sprintf(
-                                '<a class="hover:text-accent-500" href="%s">%s</a>',
-                                route_url('genre', [
-                                    'type' => $isTv ? 'tv' : 'movie',
-                                    'slug' => Str::slug($title) . '-' . $id,
-                                ]),
-                                $title,
-                            ),
-                            array_column($genres, 'id'),
-                            array_column($genres, 'name'),
-                        ),
-                    ),
-                ) !!}
+        @if (!empty($video->summary->genres))
+            <div class="border-t py-2 px-4 border-primary-800">
+                <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Genres') }}</p>
+                <div class="text-primary-300 text-sm">
+                    @foreach ($video->summary->genres as $genre)
+                        <a class="hover:text-accent-500"
+                            href="{{ $genre->url($video->type()) }}">{{ $genre->name }}</a>@unless ($loop->last), @endunless
+                    @endforeach
+                </div>
             </div>
-        </div>
-        <div class="border-t py-2 px-4 border-primary-800">
-            <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Languages') }}</p>
-            <div class="text-primary-300 text-sm">
-                {!! $video->spoken_languages(
-                    fn($languages) => join(
-                        ', ',
-                        array_map(
-                            fn($lan, $title) => sprintf(
-                                '<a class="hover:text-accent-500" href="%s">%s</a>',
-                                route_url('language', [
-                                    'type' => $isTv ? 'tv' : 'movie',
-                                    'language' => Str::slug($title) . '-' . $lan,
-                                ]),
-                                $title,
-                            ),
-                            array_column($languages, 'iso_639_1'),
-                            array_column($languages, 'name'),
-                        ),
-                    ),
-                ) !!}
+        @endif
+        @if (!empty($video->spokenLanguages))
+            <div class="border-t py-2 px-4 border-primary-800">
+                <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Languages') }}</p>
+                <div class="text-primary-300 text-sm">
+                    @foreach ($video->spokenLanguages as $lang)
+                        <a class="hover:text-accent-500"
+                            href="{{ route_url('language', ['type' => $video->type(), 'language' => Str::slug($lang['name']) . '-' . $lang['iso_639_1']]) }}">{{ $lang['name'] }}</a>@unless ($loop->last), @endunless
+                    @endforeach
+                </div>
             </div>
-        </div>
-        <div class="border-t py-2 px-4 border-primary-800">
-            <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Countries') }}</p>
-            <div class="text-primary-300 text-sm">
-                {!! $video->production_countries(
-                    fn($countries) => join(
-                        ', ',
-                        array_map(
-                            fn($country, $title) => sprintf(
-                                '<a class="hover:text-accent-500" href="%s">%s</a>',
-                                route_url('country', [
-                                    'type' => $isTv ? 'tv' : 'movie',
-                                    'country' => Str::slug($title) . '-' . $country,
-                                ]),
-                                $title,
-                            ),
-                            array_column($countries, 'iso_3166_1'),
-                            array_column($countries, 'name'),
-                        ),
-                    ),
-                ) !!}
+        @endif
+        @if (!empty($video->productionCountries))
+            <div class="border-t py-2 px-4 border-primary-800">
+                <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Countries') }}</p>
+                <div class="text-primary-300 text-sm">
+                    @foreach ($video->productionCountries as $country)
+                        <a class="hover:text-accent-500"
+                            href="{{ route_url('country', ['type' => $video->type(), 'country' => Str::slug($country['name']) . '-' . $country['iso_3166_1']]) }}">{{ $country['name'] }}</a>@unless ($loop->last), @endunless
+                    @endforeach
+                </div>
             </div>
-        </div>
-        <div class="border-t py-2 px-4 border-primary-800">
-            <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Companies') }}</p>
-            <div class="text-primary-300 text-sm">
-                {!! $video->production_companies(
-                    fn($companies) => join(
-                        ', ',
-                        array_map(
-                            fn($id, $title) => sprintf(
-                                '<a class="hover:text-accent-500" href="%s">%s</a>',
-                                route_url('company', [
-                                    'type' => $isTv ? 'tv' : 'movie',
-                                    'slug' => Str::slug($title) . '-' . $id,
-                                ]),
-                                $title,
-                            ),
-                            array_column($companies, 'id'),
-                            array_column($companies, 'name'),
-                        ),
-                    ),
-                ) !!}
+        @endif
+        @if (!empty($video->productionCompanies))
+            <div class="border-t py-2 px-4 border-primary-800">
+                <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Companies') }}</p>
+                <div class="text-primary-300 text-sm">
+                    @foreach ($video->productionCompanies as $company)
+                        <a class="hover:text-accent-500"
+                            href="{{ route_url('company', ['type' => $video->type(), 'slug' => Str::slug($company['name']) . '-' . $company['id']]) }}">{{ $company['name'] }}</a>@unless ($loop->last), @endunless
+                    @endforeach
+                </div>
             </div>
-        </div>
-        @isset($video->networks)
+        @endif
+        @if (!empty($video->networks))
             <div class="border-t py-2 px-4 border-primary-800">
                 <p class="mb-1 uppercase text-primary-400 font-semibold">{{ __('Networks') }}</p>
                 <div class="text-primary-300 text-sm">
-                    {!! $video->networks(
-                        fn($networks) => join(
-                            ', ',
-                            array_map(
-                                fn($id, $title) => sprintf(
-                                    '<a class="hover:text-accent-500" href="%s">%s</a>',
-                                    route_url('network', [
-                                        'type' => $isTv ? 'tv' : 'movie',
-                                        'slug' => Str::slug($title) . '-' . $id,
-                                    ]),
-                                    $title,
-                                ),
-                                array_column($networks, 'id'),
-                                array_column($networks, 'name'),
-                            ),
-                        ),
-                    ) !!}
+                    @foreach ($video->networks as $network)
+                        <a class="hover:text-accent-500"
+                            href="{{ route_url('network', ['type' => $video->type(), 'slug' => Str::slug($network['name']) . '-' . $network['id']]) }}">{{ $network['name'] }}</a>@unless ($loop->last), @endunless
+                    @endforeach
                 </div>
             </div>
-        @endisset
+        @endif
     </div>
 </div>

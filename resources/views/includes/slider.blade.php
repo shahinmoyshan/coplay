@@ -1,7 +1,5 @@
-@use('Spark\Support\Str')
-@if (is_array($sliderItems) && !empty($sliderItems))
+@if (!empty($sliderItems))
     <section x-data="swiper({
-        /** time: {{ microtime() }} */
         loop: true,
         slidesPerView: 1,
         spaceBetween: 0,
@@ -15,9 +13,6 @@
         <div class="swiper h-[40vh] md:h-[50vh] group mb-8 rounded-xs overflow-hidden relative">
             <div class="swiper-wrapper">
                 @foreach ($sliderItems as $sliderItem)
-                    @php
-                        $isTv = isset($sliderItem['name'], $sliderItem['first_air_date']);
-                    @endphp
                     <!-- Slider Item Start -->
                     <div x-cloak class="swiper-slide">
                         <!-- Slider Content START -->
@@ -26,7 +21,7 @@
                             <div class="w-10/12 md:w-8/12">
                                 <div data-swiper-parallax="-200" data-swiper-parallax-duration="325">
                                     <h2 class="text-xl md:text-2xl lg:text-3xl font-semibold mb-4">
-                                        {{ $sliderItem['name'] ?? $sliderItem['title'] }}
+                                        {{ $sliderItem->title }}
                                     </h2>
                                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
                                         <div class="flex items-center gap-0.5 text-sm">
@@ -35,10 +30,10 @@
                                                     d="M17.56 21a1 1 0 01-.46-.11L12 18.22l-5.1 2.67a1 1 0 01-1.45-1.06l1-5.63-4.12-4a1 1 0 01-.25-1 1 1 0 01.81-.68l5.7-.83 2.51-5.13a1 1 0 011.8 0l2.54 5.12 5.7.83a1 1 0 01.81.68 1 1 0 01-.25 1l-4.12 4 1 5.63a1 1 0 01-.4 1 1 1 0 01-.62.18z"
                                                     data-name="star"></path>
                                             </svg>
-                                            <span>{{ ceil($sliderItem['vote_average'] * 10) }}%</span>
+                                            <span>{{ $sliderItem->ratingPercent() }}%</span>
                                         </div>
                                         <div class="flex items-center gap-0.5 text-sm">
-                                            @if ($isTv)
+                                            @if ($sliderItem->isTv())
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
                                                     fill="currentColor" class="size-4">
                                                     <path fill-rule="evenodd"
@@ -56,31 +51,30 @@
                                                 <span>{{ _e('Movie') }}</span>
                                             @endif
                                         </div>
-                                        <div class="flex items-center gap-0.5 text-sm">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
-                                                fill="currentColor" class="size-4">
-                                                <path fill-rule="evenodd"
-                                                    d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z"
-                                                    clip-rule="evenodd" />
-                                            </svg>
-                                            <span>{{ carbon($sliderItem['first_air_date'] ?? $sliderItem['release_date'])->format('d M, Y') }}</span>
-                                        </div>
+                                        @if ($date = $sliderItem->formattedReleaseDate())
+                                            <div class="flex items-center gap-0.5 text-sm">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                                                    fill="currentColor" class="size-4">
+                                                    <path fill-rule="evenodd"
+                                                        d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z"
+                                                        clip-rule="evenodd" />
+                                                </svg>
+                                                <span>{{ $date }}</span>
+                                            </div>
+                                        @endif
                                     </div>
                                     <div class="flex flex-wrap justify-center md:justify-start gap-x-3 gap-y-1.5 mt-2">
-                                        @foreach ($sliderItem['genres'] ?? [] as $id => $genre)
-                                            <a href="{{ route_url('genre', [
-                                                'type' => $isTv ? 'tv' : 'movie',
-                                                'slug' => Str::slug($genre) . '-' . $id,
-                                            ]) }}"
-                                                class="text-sm text-primary-100/85 hover:text-accent-400 transition">{{ e($genre) }}</a>
+                                        @foreach ($sliderItem->genres as $genre)
+                                            <a href="{{ $genre->url($sliderItem->type) }}"
+                                                class="text-sm text-primary-100/85 hover:text-accent-400 transition">{{ $genre->name }}</a>
                                         @endforeach
                                     </div>
                                     <div class="mb-5 mt-2">
                                         <p class="hidden md:block text-[0.8rem]">
-                                            {{ Str::words($sliderItem['overview'] ?? '', 30) }}
+                                            {{ $sliderItem->shortOverview(30) }}
                                         </p>
                                     </div>
-                                    <a href="{{ url(($isTv ? 'tv' : 'movie') . '/' . Str::slug($sliderItem['name'] ?? $sliderItem['title']) . '-' . $sliderItem['id']) }}"
+                                    <a href="{{ $sliderItem->url() }}"
                                         class="inline-flex items-center gap-1.5 text-sm px-4 py-2 rounded-full bg-accent-100 text-accent-800 font-medium hover:bg-accent-50 hover:text-accent-900 hover:scale-105 duration-75 transition">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                                             class="size-5">
@@ -94,9 +88,11 @@
                         </div>
 
                         <!-- Slider Item Image -->
-                        <img src="https://image.tmdb.org/t/p/w1280/{{ $sliderItem['backdrop_path'] }}"
-                            data-swiper-parallax="-300" data-swiper-parallax-duration="300"
-                            class="absolute w-full h-full inset-0 object-cover z-0" loading="lazy">
+                        @if ($backdropUrl = $sliderItem->backdropUrl('w1280'))
+                            <img src="{{ $backdropUrl }}" data-swiper-parallax="-300" data-swiper-parallax-duration="300"
+                                class="absolute w-full h-full inset-0 object-cover z-0" loading="lazy"
+                                alt="{{ $sliderItem->title }}">
+                        @endif
 
                         <!-- Preloader -->
                         <div class="swiper-lazy-preloader"></div>

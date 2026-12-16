@@ -20,7 +20,6 @@
         switchTab(type) {
             type != this.tabOpen && (this.tabOpen = type, this.tmdb = (type == 'tv' ? 108978 : 572802), this.season = 1, this.episode = 1, this.initFrame())
         },
-        /** time: {{ microtime() }} */
     }">
         @include('includes.api.intro')
         @include('includes.api.player')
